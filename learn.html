@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程讲解 · 标签簿</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2238%22 fill=%22%23e87a4e%22/></svg>">
+<meta name="description" content="按课堂上会卡住的顺序，把常用标签分成四课讲清楚：每一课都有讲解、代码和实时预览。">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<!-- ========== 导航 ========== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-dot"></span>
+      标签簿
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="lab.html">实验室</a>
+      <a href="favorites.html">收藏夹</a>
+      <a href="learn.html" class="is-active">课程讲解</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeBtn" aria-label="切换深色 / 浅色模式" title="切换主题">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+      <a href="favorites.html" class="fav-link">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"></path></svg>
+        收藏
+        <span class="count" id="favCount" data-empty="true">0</span>
+      </a>
+      <a href="index.html" class="btn-primary">
+        去搜索标签
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ========== 子页头 ========== -->
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumb">
+        <a href="index.html">首页</a><span class="sep">/</span><span>课程讲解</span>
+      </div>
+      <h1>课程讲解</h1>
+      <p class="lead">不按标签的字母顺序讲，按你写页面时会卡住的顺序讲：先搭骨架，再填文字，然后排列表和表格，最后做表单和多媒体。</p>
+      <div class="hero-meta">
+        <span class="count-pill">4 课 · 每课都有代码和实时预览</span>
+        <span class="count-pill">看完可以直接去实验室改</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-main">
+    <div class="wrap">
+
+      <!-- ========== 第 1 课 · 页面骨架 ========== -->
+      <section class="lesson reveal" id="lesson-1">
+        <div class="lesson-side">
+          <div class="lesson-no">LESSON 01</div>
+          <h2>先搭骨架：页面的结构标签</h2>
+          <p class="lesson-desc">拿到一个页面先别急着写内容，先用结构标签把"骨架"搭出来——哪里是页头、哪里是导航、哪里是正文、哪里是页脚。骨架清晰了，后面填什么都顺。</p>
+          <div class="lesson-tags">
+            <code>header</code><code>nav</code><code>main</code><code>section</code><code>aside</code><code>footer</code><code>div</code>
+          </div>
+        </div>
+        <div class="lesson-body">
+          <div class="lesson-block">
+            <h4>为什么要有这些标签</h4>
+            <p>它们长得都像 div，但语义不同：搜索引擎和读屏软件靠 <code>&lt;nav&gt;</code> 认导航、靠 <code>&lt;main&gt;</code> 认正文。写页面时先想清楚每个区域的"身份"，再选对应的标签，而不是一律用 div 糊。</p>
+            <p>记忆口诀：一页只有一个 main；header 和 footer 可以有多个（页面的、区块的都行）；aside 放补充内容。</p>
+          </div>
+          <div class="lesson-code-box">
+            <div class="lesson-block"><h4>示例代码</h4></div>
+            <script type="text/plain" class="lesson-code">&lt;header&gt;
+  &lt;nav&gt;首页 · 实验室 · 收藏夹&lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;第一部分&lt;/h2&gt;
+    &lt;p&gt;每个 section 是一个独立区块。&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;aside&gt;侧边补充内容&lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;© 2026 标签簿&lt;/footer&gt;</script>
+            <pre><code></code></pre>
+          </div>
+          <div class="lesson-block">
+            <h4>渲染效果</h4>
+            <iframe class="lesson-preview" title="第 1 课预览" sandbox="allow-same-origin"></iframe>
+          </div>
+          <div class="lesson-block tip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v.01M12 11v5"></path></svg>
+            <span>易错点：main 不要嵌套在另一个 main 里；div 是"没有语义"的兜底容器，能用语义标签就优先用语义标签。</span>
+          </div>
+          <div class="lesson-actions">
+            <button class="btn-primary" data-to-lab>&#8203;去实验室改一改
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 第 2 课 · 文字与强调 ========== -->
+      <section class="lesson reveal" id="lesson-2">
+        <div class="lesson-side">
+          <div class="lesson-no">LESSON 02</div>
+          <h2>文字表达：标题、段落与强调</h2>
+          <p class="lesson-desc">网页里 80% 的内容是文字。这课讲清楚标题层级怎么排、段落和换行差在哪、加粗和斜体该用哪个标签。</p>
+          <div class="lesson-tags">
+            <code>h1~h6</code><code>p</code><code>strong</code><code>em</code><code>span</code><code>br</code><code>blockquote</code><code>code</code>
+          </div>
+        </div>
+        <div class="lesson-body">
+          <div class="lesson-block">
+            <h4>标题层级别跳级</h4>
+            <p>h1 是页面主标题，一页通常只用一个；下面的小节用 h2，再往下 h3、h4。不要因为"想要字小一点"就从 h2 直接跳到 h5——大小应该交给 CSS 控制，标签只负责层级。</p>
+          </div>
+          <div class="lesson-block">
+            <h4>strong 和 em，不是"粗体标签"和"斜体标签"</h4>
+            <p><code>&lt;strong&gt;</code> 表示"这里重要"，<code>&lt;em&gt;</code> 表示"这里语气要强调"，浏览器只是默认把它们渲染成粗体和斜体。如果你只是想换个颜色或字体大小，用 span 加样式，别滥用 strong。</p>
+            <p>另外记住：<code>&lt;br&gt;</code> 是换行（还在同一段里），<code>&lt;p&gt;</code> 是分段（中间会有段落间距）。</p>
+          </div>
+          <div class="lesson-code-box">
+            <div class="lesson-block"><h4>示例代码</h4></div>
+            <script type="text/plain" class="lesson-code">&lt;h1&gt;走近李白&lt;/h1&gt;
+&lt;h2&gt;为什么爱喝酒&lt;/h2&gt;
+&lt;p&gt;李白存诗约千首，
+其中提到酒的<strong>超过两百首</strong>。&lt;/p&gt;
+&lt;p&gt;有人说他豪放，&lt;br&gt;
+其实更多是借酒抒怀。&lt;/p&gt;
+&lt;blockquote&gt;天生我材必有用，千金散尽还复来。&lt;/blockquote&gt;</script>
+            <pre><code></code></pre>
+          </div>
+          <div class="lesson-block">
+            <h4>渲染效果</h4>
+            <iframe class="lesson-preview" title="第 2 课预览" sandbox="allow-same-origin"></iframe>
+          </div>
+          <div class="lesson-block tip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v.01M12 11v5"></path></svg>
+            <span>易错点：HTML 源码里的换行和连续空格不会显示，想换行用 br，想分段用 p。手敲很多空格是没用的。</span>
+          </div>
+          <div class="lesson-actions">
+            <button class="btn-primary" data-to-lab>去实验室改一改
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 第 3 课 · 列表与表格 ========== -->
+      <section class="lesson reveal" id="lesson-3">
+        <div class="lesson-side">
+          <div class="lesson-no">LESSON 03</div>
+          <h2>条理分明：列表与表格</h2>
+          <p class="lesson-desc">购物清单、操作步骤、成绩单——凡是"多条内容"的数据，都有专门的标签。这课讲 ul / ol / dl 怎么选，以及表格的行列结构。</p>
+          <div class="lesson-tags">
+            <code>ul</code><code>ol</code><code>li</code><code>dl</code><code>dt</code><code>dd</code><code>table</code><code>tr</code><code>th</code><code>td</code>
+          </div>
+        </div>
+        <div class="lesson-body">
+          <div class="lesson-block">
+            <h4>三种列表怎么选</h4>
+            <p>条目没有先后顺序用 <code>&lt;ul&gt;</code>（购物清单）；有先后顺序用 <code>&lt;ol&gt;</code>（操作步骤）；"名词 + 解释"成对出现用 <code>&lt;dl&gt;</code>（术语表）。它们里面的每一项都必须写成 <code>&lt;li&gt;</code>（dl 里是 dt/dd）。</p>
+          </div>
+          <div class="lesson-block">
+            <h4>表格是"一行一行"写的</h4>
+            <p>先写 <code>&lt;tr&gt;</code>（一行），行里再放 <code>&lt;th&gt;</code>（表头格）或 <code>&lt;td&gt;</code>（数据格）。先想清楚表格有几行几列，再一行一行填，比直接堆 td 不容易乱。</p>
+          </div>
+          <div class="lesson-code-box">
+            <div class="lesson-block"><h4>示例代码</h4></div>
+            <script type="text/plain" class="lesson-code">&lt;h3&gt;做页面三步走&lt;/h3&gt;
+&lt;ol&gt;
+  &lt;li&gt;搭结构&lt;/li&gt;
+  &lt;li&gt;填内容&lt;/li&gt;
+  &lt;li&gt;调样式&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;标签&lt;/th&gt;&lt;th&gt;作用&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;ul&lt;/td&gt;&lt;td&gt;无序列表&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;ol&lt;/td&gt;&lt;td&gt;有序列表&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</script>
+            <pre><code></code></pre>
+          </div>
+          <div class="lesson-block">
+            <h4>渲染效果</h4>
+            <iframe class="lesson-preview" title="第 3 课预览" sandbox="allow-same-origin"></iframe>
+          </div>
+          <div class="lesson-block tip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v.01M12 11v5"></path></svg>
+            <span>易错点：li 不能直接放在 ul 外面；td 和 th 只能出现在 tr 里。结构错了浏览器会"自作主张"帮你补，反而更乱。</span>
+          </div>
+          <div class="lesson-actions">
+            <button class="btn-primary" data-to-lab>去实验室改一改
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 第 4 课 · 表单与多媒体 ========== -->
+      <section class="lesson reveal" id="lesson-4">
+        <div class="lesson-side">
+          <div class="lesson-no">LESSON 04</div>
+          <h2>和用户打交道：表单与多媒体</h2>
+          <p class="lesson-desc">登录框、搜索框、问卷——全靠表单标签；图片、音频、视频则是页面的"血肉"。这课把输入控件和多媒体标签一次讲清。</p>
+          <div class="lesson-tags">
+            <code>form</code><code>input</code><code>label</code><code>select</code><code>textarea</code><code>button</code><code>img</code><code>audio</code><code>video</code>
+          </div>
+        </div>
+        <div class="lesson-body">
+          <div class="lesson-block">
+            <h4>input 的 type 决定它是什么</h4>
+            <p>同样是 <code>&lt;input&gt;</code>，type="text" 是文本框、type="password" 会打码、type="date" 直接弹日历。想让用户从固定选项里选，用 select 加 option；想让人写长段文字，用 textarea。</p>
+            <p>label 的 for 属性指向输入框的 id，点文字就能聚焦输入框——手机上特别好用。</p>
+          </div>
+          <div class="lesson-block">
+            <h4>图片要写 alt</h4>
+            <p><code>&lt;img&gt;</code> 的 alt 写图片说明：图片加载失败时显示它，读屏软件也靠它朗读。视频和音频记得加 controls，不然用户没有播放按钮。</p>
+          </div>
+          <div class="lesson-code-box">
+            <div class="lesson-block"><h4>示例代码</h4></div>
+            <script type="text/plain" class="lesson-code">&lt;h3&gt;问卷调查&lt;/h3&gt;
+&lt;form onsubmit="return false"&gt;
+  &lt;label for="name"&gt;你的名字&lt;/label&gt;
+  &lt;input id="name" placeholder="请输入"&gt;
+  &lt;p&gt;
+    &lt;label&gt;最喜欢的课
+      &lt;select&gt;
+        &lt;option&gt;Web 前端&lt;/option&gt;
+        &lt;option&gt;高数&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+  &lt;/p&gt;
+  &lt;textarea rows="2" placeholder="想对老师说的话"&gt;&lt;/textarea&gt;
+  &lt;p&gt;&lt;button type="button"&gt;提交&lt;/button&gt;&lt;/p&gt;
+&lt;/form&gt;</script>
+            <pre><code></code></pre>
+          </div>
+          <div class="lesson-block">
+            <h4>渲染效果</h4>
+            <iframe class="lesson-preview" title="第 4 课预览" sandbox="allow-same-origin"></iframe>
+          </div>
+          <div class="lesson-block tip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v.01M12 11v5"></path></svg>
+            <span>易错点：button 在 form 里默认会提交表单，做交互按钮时写成 type="button"；input 是自闭合标签，不用写结束标签。</span>
+          </div>
+          <div class="lesson-actions">
+            <button class="btn-primary" data-to-lab>去实验室改一改
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<!-- ========== 页脚 ========== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="logo-dot"></span>标签簿</a>
+        <p>面向 Web 初学者的标签速查工具。按功能反查标签，看一眼语法，改一改就能用。</p>
+      </div>
+      <div>
+        <h4>页面</h4>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="lab.html">实验室</a></li>
+          <li><a href="favorites.html">收藏夹</a></li>
+          <li><a href="learn.html">课程讲解</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>课程项目</h4>
+        <ul>
+          <li><a href="admin.html">管理员后台</a></li>
+          <li><a href="learn.html">更新说明</a></li>
+          <li><a href="index.html#tags">内容目录</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 标签簿 · 《Web 前端技术》综合项目</span>
+      <span class="status"><i></i>纯前端 · 数据存于本地浏览器</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== Toast ========== -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+  <span id="toastText">已复制</span>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/learn.js"></script>
+</body>
+</html>

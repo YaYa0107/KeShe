@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>标签簿 · Web 标签速查工具</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2238%22 fill=%22%23e87a4e%22/></svg>"
+    />
+    <meta
+      name="description"
+      content="标签簿是面向 Web 初学者的标签速查工具：输入你想实现的效果，直接查到对应的 HTML 标签、基础语法与实时预览。"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+  </head>
+  <body>
+    <!-- ========== 导航 ========== -->
+    <header class="nav" id="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-dot"></span>
+          标签簿
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html" class="is-active">首页</a>
+          <a href="lab.html">实验室</a>
+          <a href="favorites.html">收藏夹</a>
+          <a href="learn.html">课程讲解</a>
+        </nav>
+
+        <div class="nav-right">
+          <button class="icon-btn" id="themeBtn" aria-label="切换深色 / 浅色模式" title="切换主题">
+            <svg
+              id="themeIcon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              ></path>
+            </svg>
+          </button>
+          <a href="favorites.html" class="fav-link">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"
+              ></path>
+            </svg>
+            收藏
+            <span class="count" id="favCount" data-empty="true">0</span>
+          </a>
+          <button class="btn-primary" id="navSearchBtn">
+            开始搜索
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ========== 首屏：视觉焦点 = 搜索框 ========== -->
+      <section class="hero">
+        <div class="hero-bg">
+          <img src="assets/hero-bg.jpg" alt="等距风格的网页组件层叠示意图" />
+        </div>
+
+        <div class="wrap hero-inner">
+          <span class="badge"><span class="pulse"></span>面向 Web 初学者的标签速查工具</span>
+
+          <h1 class="h-xl">
+            <span class="title-line">记不住的标签，</span><br />
+            <span class="title-line dim">查一下就好。</span>
+          </h1>
+
+          <p class="lead">
+            不用翻两小时教程。输入一句你想实现的效果，或者直接输入标签名，
+            标签簿会告诉你该用哪个标签、怎么写、长什么样。
+          </p>
+
+          <!-- 搜索：结果直接落在下方，不跳页 -->
+          <div class="search-area">
+            <div class="search-anchor">
+              <div class="search-box">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                >
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M16.5 16.5L21 21"></path>
+                </svg>
+                <input
+                  type="text"
+                  id="searchInput"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="试试搜：让文字变粗 / 图片 / 横向排列"
+                  aria-label="搜索标签或想实现的效果"
+                />
+                <button class="search-go" id="searchGo">
+                  搜索
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- 搜索下拉结果 -->
+              <div class="results" id="results" role="listbox" aria-label="搜索结果">
+                <div class="results-head">
+                  <span id="resultsTitle">搜索结果</span>
+                  <kbd>Esc 关闭</kbd>
+                </div>
+                <div class="results-body" id="resultsBody"></div>
+              </div>
+            </div>
+
+            <div class="hints">
+              <span class="hint-label">常搜</span>
+              <button class="chip" data-q="让文字变粗">让文字变粗</button>
+              <button class="chip" data-q="插入图片">插入图片</button>
+              <button class="chip" data-q="横向排列">横向排列</button>
+              <button class="chip" data-q="有序列表">有序列表</button>
+              <button class="chip" data-q="表格">表格</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 分类 ========== -->
+      <section class="section tight" id="cats">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <span class="eyebrow">分类</span>
+              <h2 class="h-lg">按用途找，比按字母找快</h2>
+              <p>八个分类覆盖初学者 90% 的日常使用场景，点一下只看这一类。</p>
+            </div>
+            <a href="#tags" class="link-more">
+              直接看常用标签
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+          <div class="cats reveal" id="catGrid"></div>
+        </div>
+      </section>
+
+      <!-- ========== 常用标签 ========== -->
+      <section class="section" id="tags">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <span class="eyebrow">常用标签</span>
+              <h2 class="h-lg">课上最常卡住的那些</h2>
+              <p>每条卡片给出标签名、一句话作用、基础语法；点卡片看完整示例和实时预览。</p>
+            </div>
+            <span class="count-pill" id="tagTotal">共 0 个标签</span>
+          </div>
+
+          <div class="filter-bar reveal" id="filterBar"></div>
+          <div class="tag-grid" id="tagGrid"></div>
+          <nav class="pager" id="pager" aria-label="标签分页"></nav>
+        </div>
+      </section>
+
+      <!-- ========== 实时预览 ========== -->
+      <section class="section soft" id="lab">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <span class="eyebrow">实时预览</span>
+              <h2 class="h-lg">改一行代码，右边马上变</h2>
+              <p>
+                左边是常用
+                HTML，随便改；右边是浏览器真实的渲染结果。看不懂的标签，改一下就知道它管什么。
+              </p>
+            </div>
+            <a href="lab.html" class="link-more">
+              进入完整实验室
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="lab reveal">
+            <div class="lab-pane">
+              <div class="lab-bar">
+                <span>index.html</span>
+                <span class="dots"><i></i><i></i><i></i></span>
+              </div>
+              <textarea
+                class="lab-editor"
+                id="labEditor"
+                spellcheck="false"
+                aria-label="HTML 代码编辑区"
+              >
+&lt;h2&gt;我的一节课&lt;/h2&gt;
+&lt;p&gt;今天学了 &lt;strong&gt;标签&lt;/strong&gt;，
+用 &lt;em&gt;ul&lt;/em&gt; 做了一份清单：&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;h1 是主标题&lt;/li&gt;
+  &lt;li&gt;div 是容器&lt;/li&gt;
+  &lt;li&gt;ul 是无序列表&lt;/li&gt;
+&lt;/ul&gt;</textarea
+              >
+            </div>
+            <div class="lab-pane">
+              <div class="lab-bar">
+                <span>实时预览</span>
+                <span>普通渲染</span>
+              </div>
+              <iframe
+                class="lab-preview"
+                id="labPreview"
+                title="代码实时预览"
+                sandbox="allow-same-origin"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="lab-foot">
+            <p class="lab-tip">
+              试试点开注释符号 <code>&lt;!-- --&gt;</code>，或者把 <code>&lt;ul&gt;</code> 换成
+              <code>&lt;ol&gt;</code>，看右边的编号怎么变。
+            </p>
+            <button class="btn-ghost" id="labReset">
+              <svg
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              还原示例
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 三步 ========== -->
+      <section class="section">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <span class="eyebrow">怎么用</span>
+              <h2 class="h-lg">查一次，试一次，收一次</h2>
+              <p>不做课程，不讲大道理，只解决"这一步该写哪个标签"。</p>
+            </div>
+          </div>
+
+          <div class="steps reveal">
+            <div class="step">
+              <div class="step-no">STEP 01</div>
+              <h3>按效果查</h3>
+              <p>
+                想不起来标签名没关系。写你想实现的效果——「让图片居中」「加一条分割线」——直接用功能关键词反查。
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-no">STEP 02</div>
+              <h3>改一改试试</h3>
+              <p>
+                每张标签卡都能看语法、复制代码。想确认效果，扔进实验室，右边实时显示，改错了立刻看得出来。
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-no">STEP 03</div>
+              <h3>收进收藏夹</h3>
+              <p>
+                反复查的还是那几个标签。点星标收藏，下次打开直接看，收藏记录存在你自己的浏览器里。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 底部 CTA ========== -->
+      <section class="cta">
+        <div class="wrap">
+          <h2 class="h-lg">下次再卡在某个标签上，<br />回来查一遍就行。</h2>
+          <p class="lead">
+            收录 <span id="ctaCats">8</span> 个分类、<span id="ctaCount">79</span>
+            个常用标签，够你撑完这学期的页面。
+          </p>
+          <div class="cta-actions">
+            <button class="btn-primary" id="ctaSearch">
+              搜一个标签试试
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </button>
+            <a href="favorites.html" class="btn-ghost">打开我的收藏</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a href="index.html" class="logo"><span class="logo-dot"></span>标签簿</a>
+            <p>面向 Web 初学者的标签速查工具。按功能反查标签，看一眼语法，改一改就能用。</p>
+          </div>
+          <div>
+            <h4>产品</h4>
+            <ul>
+              <li><a href="#cats">标签分类</a></li>
+              <li><a href="#tags">常用标签</a></li>
+              <li><a href="#lab">实时预览</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>页面</h4>
+            <ul>
+              <li><a href="index.html">首页</a></li>
+              <li><a href="lab.html">实验室</a></li>
+              <li><a href="favorites.html">收藏夹</a></li>
+              <li><a href="learn.html">课程讲解</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>课程项目</h4>
+            <ul>
+              <li><a href="admin.html">管理员后台</a></li>
+              <li><a href="learn.html">更新说明</a></li>
+              <li><a href="index.html#tags">内容目录</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 标签簿 · 《Web 前端技术》综合项目</span>
+          <span class="status"><i></i>纯前端 · 数据存于本地浏览器</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========== 标签详情弹层 ========== -->
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mName">
+        <div class="modal-head">
+          <div>
+            <div class="m-name" id="mName">&lt;div&gt;</div>
+            <div class="m-meta">
+              <span class="tag-pill" id="mCat">结构布局</span>
+              <span class="muted" id="mTitle" style="font-size: 12px">通用容器</span>
+            </div>
+          </div>
+          <button class="icon-btn" id="modalClose" aria-label="关闭">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div>
+            <h4>作用</h4>
+            <p id="mDesc" style="font-size: 13.5px; line-height: 1.75; color: var(--ink-2)"></p>
+          </div>
+          <div class="modal-split">
+            <div>
+              <h4>基础语法</h4>
+              <pre class="modal-code" id="mSyntax"></pre>
+            </div>
+            <div>
+              <h4>实时预览</h4>
+              <iframe
+                class="modal-preview"
+                id="mPreview"
+                title="标签示例预览"
+                sandbox="allow-same-origin"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="modal-split" id="mExampleWrap">
+            <div>
+              <h4>
+                完整实例
+                <span class="muted" style="font-size: 11px; font-weight: 400"
+                  >真实场景写法 · 可直接复制</span
+                >
+              </h4>
+              <pre class="modal-code" id="mExample"></pre>
+            </div>
+            <div>
+              <h4>实例预览</h4>
+              <iframe
+                class="modal-preview"
+                id="mExamplePreview"
+                title="完整实例预览"
+                sandbox="allow-same-origin allow-scripts"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button class="btn-ghost" id="mFav">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"
+              ></path>
+            </svg>
+            收藏
+          </button>
+          <button class="btn-primary" id="mCopy">
+            复制实例
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
+              <path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== Toast ========== -->
+    <div class="toast" id="toast">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 6L9 17l-5-5"></path>
+      </svg>
+      <span id="toastText">已复制</span>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/examples.js?v=2"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
