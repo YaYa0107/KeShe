@@ -27,7 +27,7 @@
 
     const code = decodeEntities(codeEl.textContent.trim());
     preCode.textContent = code;
-    iframe.srcdoc = APP.previewDoc(code);
+    iframe.srcdoc = APP.previewDoc(APP.absolutizeAssets(code));
 
     // 去实验室：把示例代码送进实验室草稿并跳转
     const btn = lesson.querySelector('[data-to-lab]');

@@ -37,7 +37,7 @@ window.TAGBOOK_EXAMPLES = {
   <i>Responsive Web Design</i>（响应式网页设计），
   中文里一般不加翻译。</p>`,
   u: `<p style="line-height:1.8">本书作者：
-  <u>李远起</u>，出版时间：2026 年。
+  <u>示例作者</u>，出版时间：2026 年。
   注意：链接自带下划线，正文里不要滥用 u。</p>`,
   s: `<div style="line-height:2">
   <s>¥ 129</s>
@@ -64,9 +64,9 @@ window.TAGBOOK_EXAMPLES = {
   参考文献标注：响应式设计<sup style="color:#E87A4E">[1]</sup><br>
   2 的 10 次方：2<sup>10</sup> = 1024</p>`,
   br: `<address style="font-style:normal;line-height:1.9">
-  收件人：李远起<br>
-  地址：浙江省杭州市西湖区某街道 88 号<br>
-  邮编：310000
+  收件人：示例用户<br>
+  地址：某省某市某区示例路 1 号<br>
+  邮编：000000
 </address>`,
   hr: `<div>
   <h2 style="font-size:16px">第一章：起步</h2>
@@ -81,7 +81,7 @@ window.TAGBOOK_EXAMPLES = {
 }
 console.log(greet("标签簿"));</code></pre>`,
   q: `<p style="line-height:1.9">老师上课说
-  <q>样式是给结构服务的，别为了炫技堆效果</q>，
+  <q>样式服务于结构，不应为追求视觉效果而堆砌</q>，
   这句话我记在了笔记本第一页。</p>`,
   blockquote: `<figure style="margin:0">
   <blockquote style="border-left:3px solid #E87A4E;padding:8px 14px;background:#FAFAFB;border-radius:0 10px 10px 0;color:#555">
@@ -97,9 +97,9 @@ console.log(greet("标签簿"));</code></pre>`,
   负责外观，把鼠标放在缩写上可以看到全称。</p>`,
   address: `<footer style="border-top:1px solid #eee;padding-top:10px;font-size:13px">
   <address style="font-style:italic;color:#666;line-height:1.9">
-    联系人：李远起<br>
-    邮箱：liyuanqi@example.com<br>
-    地址：杭州 · 某大学计算机学院
+    联系人：网站管理员<br>
+    邮箱：contact@example.com<br>
+    地址：示例地址（实际项目中填写）
   </address>
 </footer>`,
   code: `<p style="line-height:2">让三个盒子横着排，把容器设为
@@ -109,14 +109,14 @@ console.log(greet("标签簿"));</code></pre>`,
   a: `<nav style="display:flex;gap:18px;font-size:14px">
   <a href="#top" style="color:#E87A4E;text-decoration:none">回到顶部</a>
   <a href="https://developer.mozilla.org" target="_blank" rel="noopener" style="color:#E87A4E;text-decoration:none">MDN 文档 ↗</a>
-  <a href="mailto:hi@example.com" style="color:#888;text-decoration:none">发邮件给我</a>
+  <a href="mailto:hi@example.com" style="color:#888;text-decoration:none">发送邮件</a>
 </nav>`,
 
   /* ================= 结构布局 ================= */
   div: `<div style="border:1px solid #eee;border-radius:12px;padding:14px;max-width:340px">
   <div style="display:flex;gap:10px;align-items:center">
     <div style="width:36px;height:36px;border-radius:50%;background:#FDEEE7"></div>
-    <b>李远起</b>
+    <b>用户昵称</b>
   </div>
   <p style="margin:10px 0 0;color:#666;font-size:13px">div 把头像、名字、简介包成一张卡片。</p>
 </div>`,
@@ -141,8 +141,8 @@ console.log(greet("标签簿"));</code></pre>`,
   <p style="margin:0;color:#666;font-size:13px">header、nav、footer 之外的主要内容都放 main，一个页面只写一个。</p>
 </main>`,
   article: `<article style="border:1px solid #eee;border-radius:12px;padding:14px;max-width:340px">
-  <h3 style="margin:0 0 6px;font-size:15px">怎样记住 82 个标签？</h3>
-  <p style="margin:0 0 10px;color:#666;font-size:13px">别背，按用途查。查过三遍自然就记住了。</p>
+  <h3 style="margin:0 0 6px;font-size:15px">怎样快速上手 HTML 标签？</h3>
+  <p style="margin:0 0 10px;color:#666;font-size:13px">无需死记硬背，按用途检索，使用次数增多自然记住。</p>
   <span style="font-size:12px;color:#999">2026-11-27 · 学习方法</span>
 </article>`,
   aside: `<div style="display:flex;gap:12px">
@@ -157,7 +157,7 @@ console.log(greet("标签簿"));</code></pre>`,
 </div>`,
   footer: `<footer style="border-top:1px solid #eee;padding:14px 0;display:flex;justify-content:space-between;font-size:12px;color:#888">
   <span>© 2026 标签簿</span>
-  <span>课程设计作品 · 计科 2504</span>
+  <span>课程实践作品</span>
 </footer>`,
 
   /* ================= 列表 ================= */
@@ -270,7 +270,7 @@ console.log(greet("标签簿"));</code></pre>`,
   <p style="margin:0;color:#666;font-size:13px">它必须作为 fieldset 的第一个子元素。</p>
 </fieldset>`,
   datalist: `<label style="font-size:12px;color:#888;display:grid;gap:4px;max-width:260px">
-  你所在的城市（输入试试）
+  输入城市名可自动补全
   <input list="cityList" placeholder="杭州 / 上海 / 北京…">
   <datalist id="cityList">
     <option value="杭州"></option>
@@ -293,16 +293,16 @@ console.log(greet("标签簿"));</code></pre>`,
   <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='100'%3E%3Crect width='280' height='100' rx='10' fill='%23F5F5F7'/%3E%3Ctext x='140' y='55' text-anchor='middle' fill='%23999' font-size='14'%3E照片区域%3C/text%3E%3C/svg%3E" alt="示例照片" style="border-radius:10px">
   <figcaption style="font-size:12px;color:#888;margin-top:6px">figcaption 一般写在 figure 内部的最后</figcaption>
 </figure>`,
-  video: `<video src="https://www.w3schools.com/html/mov_bbb.mp4" controls width="280" poster=""
+  video: `<video src="assets/media/demo-video.mp4" controls width="280" poster=""
   style="border-radius:10px;background:#111"></video>
 <p style="font-size:12px;color:#999;margin:6px 0 0">联网时可播放示例视频；controls 属性提供播放条</p>`,
   audio: `<div style="max-width:280px">
   <p style="font-size:13px;margin:0 0 6px">🎧 背景音乐：示例音频</p>
-  <audio src="https://www.w3schools.com/html/horse.ogg" controls style="width:100%"></audio>
+  <audio src="assets/media/demo-audio.ogg" controls style="width:100%"></audio>
 </div>`,
   source: `<video controls width="280" style="border-radius:10px;background:#111">
-  <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-  <source src="https://www.w3schools.com/html/horse.ogg" type="video/ogg">
+  <source src="assets/media/demo-video.mp4" type="video/mp4">
+  <source src="assets/media/demo-audio.ogg" type="video/ogg">
   你的浏览器不支持视频播放
 </video>
 <p style="font-size:12px;color:#999;margin:6px 0 0">浏览器从上往下挑一个自己能播放的格式</p>`,
@@ -433,7 +433,7 @@ console.log(greet("标签簿"));</code></pre>`,
   }
 </style>
 <div class="demo-card">这个卡片的样式写在页面的 style 标签里</div>`,
-  script: `<button id="hi" style="padding:8px 16px;background:#E87A4E;color:#fff;border:0;border-radius:8px">点我试试</button>
+  script: `<button id="hi" style="padding:8px 16px;background:#E87A4E;color:#fff;border:0;border-radius:8px">点击按钮</button>
 <p id="out" style="color:#666;font-size:13px"></p>
 <script>
   document.getElementById('hi').onclick = function () {
@@ -491,4 +491,80 @@ console.log(greet("标签簿"));</code></pre>`,
     <meter value="0.95" low="0.6" high="0.9" style="width:100%;accent-color:#E87A4E"></meter>
   </label>
 </div>`
+,
+  h3: `<article>
+  <h2>前端学习笔记</h2>
+  <h3>第一章：HTML 骨架</h3>
+  <p>今天认识了 h1 到 h6，层级越深字号越小。</p>
+  <h3>第二章：CSS 选择器</h3>
+  <p>class 选择器最常用，记得前面带点。</p>
+</article>`,
+  h4: `<article>
+  <h3>复习计划</h3>
+  <h4>周一：标签</h4>
+  <p>过一遍常考的 20 个标签。</p>
+  <h4>周二：属性</h4>
+  <p>重点分清 src、href、alt 三个。</p>
+</article>`,
+  kbd: `<p style="line-height:2">编辑器常用快捷键：</p>
+<p><kbd>Ctrl</kbd> + <kbd>S</kbd> 保存&nbsp;&nbsp;&nbsp;<kbd>Ctrl</kbd> + <kbd>Z</kbd> 撤销</p>
+<p>调试时按 <kbd>F12</kbd> 打开开发者工具。</p>`,
+  optgroup: `<label>选择感兴趣的课程方向：</label><br>
+<select style="margin-top:6px;padding:8px 12px;border:1px solid #ddd;border-radius:8px">
+  <optgroup label="前端">
+    <option>HTML 基础</option>
+    <option>CSS 布局</option>
+  </optgroup>
+  <optgroup label="后端">
+    <option>Node.js</option>
+    <option>数据库</option>
+  </optgroup>
+</select>`,
+  circle: `<svg viewBox="0 0 120 60" width="240" height="120">
+  <circle cx="30" cy="30" r="20" fill="#FDEEE7" stroke="#E87A4E" stroke-width="2"/>
+  <circle cx="70" cy="30" r="14" fill="#E87A4E"/>
+  <circle cx="100" cy="30" r="9" fill="none" stroke="#F2A65A" stroke-width="4"/>
+</svg>
+<p style="font-size:12px;color:#888">cx/cy 定圆心，r 定半径；第三个只有描边没有填充</p>`,
+  path: `<svg viewBox="0 0 120 60" width="240" height="120">
+  <path d="M10 50 L40 10 L70 50" fill="none" stroke="#E87A4E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80 30 q10 -20 20 0 q10 20 20 0" fill="none" stroke="#F2A65A" stroke-width="3"/>
+</svg>
+<p style="font-size:12px;color:#888">d 里 M=移到起点，L=画直线，q=画曲线</p>`,
+  rect: `<svg viewBox="0 0 125 50" width="250" height="100">
+  <rect x="5" y="10" width="35" height="30" fill="#FDEEE7" stroke="#E87A4E"/>
+  <rect x="50" y="10" width="35" height="30" rx="8" fill="#FDEEE7" stroke="#E87A4E"/>
+  <rect x="98" y="15" width="20" height="20" rx="10" fill="#E87A4E"/>
+</svg>
+<p style="font-size:12px;color:#888">rx 越大角越圆，等于宽高一半就成了圆</p>`
+
+,
+  h5: `<article>
+  <h3>实验报告：单摆周期测量</h3>
+  <h4>一、实验目的</h4>
+  <p>学习用单摆测量当地重力加速度。</p>
+  <h5>1.1 具体要求</h5>
+  <p>误差控制在 2% 以内，记录 5 组数据。</p>
+  <h5>1.2 预习检查</h5>
+  <p>理解周期公式中各物理量的含义。</p>
+</article>`, 
+  h6: `<article>
+  <h5>常见单位换算</h5>
+  <p>1 m = 100 cm；1 s = 1000 ms。</p>
+  <h6>附注</h6>
+  <p style="font-size:12px;color:#888">h6 字号与正文接近，靠层级而非大小区分内容归属。</p>
+</article>`, 
+  map: `<p style="font-size:13px;color:#666">下图分左右两块热区，左半点击跳 #left，右半跳 #right：</p>
+<img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27200%27 height=%2760%27%3E%3Crect width=%27100%27 height=%2760%27 fill=%27%23FDEEE7%27/%3E%3Crect x=%27100%27 width=%27100%27 height=%2760%27 fill=%27%23E87A4E%27/%3E%3Ctext x=%2750%27 y=%2734%27 font-size=%2713%27 text-anchor=%27middle%27 fill=%27%23c05b32%27%3ELEFT%3C/text%3E%3Ctext x=%27150%27 y=%2734%27 font-size=%2713%27 text-anchor=%27middle%27 fill=%27white%27%3ERIGHT%3C/text%3E%3C/svg%3E" usemap="#zones" alt="两块可点击热区" width="200" height="60">
+<map name="zones">
+  <area shape="rect" coords="0,0,100,60" href="#left" alt="左半区">
+  <area shape="rect" coords="100,0,200,60" href="#right" alt="右半区">
+</map>`, 
+  area: `<p style="font-size:13px;color:#666">圆形热区演示：在圆的任意位置点击，将跳转 #circle。</p>
+<img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2740%27 fill=%27%23FDEEE7%27 stroke=%27%23E87A4E%27 stroke-width=%272%27/%3E%3Ctext x=%2750%27 y=%2754%27 font-size=%2712%27 text-anchor=%27middle%27 fill=%27%23c05b32%27%3E热区%3C/text%3E%3C/svg%3E" usemap="#circ" alt="圆形热区" width="100" height="100">
+<map name="circ">
+  <area shape="circle" coords="50,50,40" href="#circle" alt="圆形热区">
+</map>
+<p style="font-size:12px;color:#888">shape 可选 rect（矩形）、circle（圆）、poly（多边形）。</p>`, 
+
 };

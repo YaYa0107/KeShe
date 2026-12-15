@@ -89,7 +89,7 @@
     if (!t) return;
     editor.value = t.code;
     render();
-    toast('已载入' + t.label.replace('示例', '') + '，试试改一改');
+    toast('示例已载入：' + t.label.replace('示例', '') + '，试试改一改');
   });
 
   /* ---------- 快捷插入：常用标签 + 管理员新加的自定义标签 ---------- */
@@ -140,7 +140,7 @@
   /* ---------- 实时渲染 ---------- */
   let timer = null;
   function render() {
-    preview.srcdoc = APP.previewDoc(editor.value);
+    preview.srcdoc = APP.previewDoc(APP.absolutizeAssets(editor.value));
   }
   editor.addEventListener('input', () => {
     clearTimeout(timer);
@@ -162,24 +162,24 @@
     editor.value = '';
     render();
     editor.focus();
-    toast('已清空，从零开始写');
+    toast('已清空编辑器');
   });
   $('#labReset').addEventListener('click', () => {
     editor.value = DEFAULT_CODE;
     templateSel.value = '';
     render();
-    toast('已还原示例代码');
+    toast('已还原为示例代码');
   });
 
   /* ---------- 启动 ---------- */
   APP.initBoot();
   buildChips();
 
-  // 课程讲解页"去实验室试一试"送来的草稿
+  // 来自课程讲解页或标签弹层"送入实验室"的草稿
   const draft = APP.takeLabDraft();
   if (draft) {
     editor.value = draft;
-    toast('已载入课程里的示例代码');
+    toast('示例代码已载入，可直接修改并实时预览');
   }
   render();
 })();

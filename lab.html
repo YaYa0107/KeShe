@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>实验室 · 标签簿</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2238%22 fill=%22%23e87a4e%22/></svg>">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <meta name="description" content="在标签簿实验室里改代码、看渲染：左边写 HTML，右边实时预览。">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/compat.css">
 </head>
 <body>
 
@@ -52,9 +55,9 @@
         <a href="index.html">首页</a><span class="sep">/</span><span>实验室</span>
       </div>
       <h1>实验室</h1>
-      <p class="lead">左边写代码，右边马上变。不用建文件、不用存盘——改错了也只是一次刷新的事。</p>
+      <p class="lead">在左侧编辑代码，右侧实时查看渲染结果。无需创建或保存文件，修改即时生效。</p>
       <div class="hero-meta">
-        <span class="count-pill" id="labStat">标签快捷插入已就绪</span>
+        <span class="count-pill" id="labStat">快捷插入已就绪</span>
       </div>
     </div>
   </section>
@@ -63,7 +66,7 @@
     <div class="wrap">
       <!-- 快捷插入 -->
       <div class="lab-toolbar reveal" id="labToolbar">
-        <span class="hint-label">点一下插入语法</span>
+        <span class="hint-label">点击插入标签代码</span>
       </div>
 
       <!-- 编辑器 + 预览 -->
@@ -88,7 +91,7 @@
       <div class="lab-foot reveal">
         <div class="lab-actions">
           <select class="lab-template" id="labTemplate" aria-label="选择示例模板">
-            <option value="">选一个示例开始…</option>
+            <option value="">选择示例模板…</option>
           </select>
           <button class="btn-ghost" id="labCopy">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"></path></svg>
@@ -100,7 +103,7 @@
             还原示例
           </button>
         </div>
-        <p class="lab-tip">小技巧：编辑器里按 <code>Tab</code> 可以缩进；选中一段代码再插入标签，会被标签包起来。</p>
+        <p class="lab-tip">说明：编辑器内按 <code>Tab</code> 可缩进；先选中一段代码再插入标签，可将选中内容包裹其中。</p>
       </div>
     </div>
   </div>
@@ -112,7 +115,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a href="index.html" class="logo"><span class="logo-dot"></span>标签簿</a>
-        <p>面向 Web 初学者的标签速查工具。按功能反查标签，看一眼语法，改一改就能用。</p>
+        <p>面向 Web 初学者的标签速查工具。按功能反查标签，提供语法、示例与实时预览。</p>
       </div>
       <div>
         <h4>页面</h4>
@@ -145,8 +148,10 @@
   <span id="toastText">已复制</span>
 </div>
 
+<script src="assets/js/compat.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
+    <script src="assets/js/account.js"></script>
 <script src="assets/js/lab.js?v=2"></script>
 </body>
 </html>

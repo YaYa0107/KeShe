@@ -14,6 +14,7 @@
     customTags: 'tagbook.customTags',
     customCats: 'tagbook.customCats',
     favs: 'tagbook.favs',
+    pendingFav: 'tagbook.pendingFav',
     theme: 'tagbook.theme',
     labDraft: 'tagbook.labDraft',
     adminSession: 'tagbook.adminSession'
@@ -96,23 +97,79 @@
   function saveCustomTags(list) { writeJSON(K.customTags, list); }
   function saveCustomCats(list) { writeJSON(K.customCats, list); }
 
-  /* ---------- 收藏 ---------- */
-  function readFavs() {
-    const arr = readJSON(K.favs, []);
+  /* ---------- 收藏（按账户分桶：未登录使用游客桶，登录后各自独立） ---------- */
+  let accountUser = null;
+  function favKeyFor(user) {
+    return user ? K.favs + '.' + user : K.favs + '.guest';
+  }
+  function readFavsFor(user) {
+    const arr = readJSON(favKeyFor(user), []);
     return Array.isArray(arr) ? arr : [];
+  }
+  function writeFavsFor(user, list) {
+    writeJSON(favKeyFor(user), Array.isArray(list) ? list : []);
+  }
+  function readFavs() { return accountUser ? readFavsFor(accountUser) : []; }
+  function isLoggedIn() { return !!accountUser; }
+  /* 旧版全站共用一份收藏：首次进入时并入账户桶，并迁移游客数据 */
+  function migrateLegacyFavs() {
+    const legacy = readJSON(K.favs, null);
+    if (!Array.isArray(legacy) || !legacy.length) return;
+    const buckets = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf(K.favs + '.') === 0) buckets.push(k);
+      }
+    } catch (e) {}
+    if (!buckets.length) { writeJSON(K.favs + ".guest", legacy); }
+    try { localStorage.removeItem(K.favs); } catch (e) {}
   }
   function isFav(name) { return readFavs().indexOf(name) > -1; }
   function toggleFav(name) {
+    if (!accountUser) {
+      const A = window.TAGBOOK_ACCOUNT;
+      if (A && A.requireLogin) A.requireLogin(name, '登录后可收藏该标签');
+      return false;
+    }
     const list = readFavs();
     const i = list.indexOf(name);
     let on;
     if (i > -1) { list.splice(i, 1); on = false; toast('已取消收藏 <' + name + '>'); }
     else { list.push(name); on = true; toast('已收藏 <' + name + '>'); }
-    writeJSON(K.favs, list);
+    writeFavsFor(accountUser, list);
     syncFavCount();
+    if (favChangeListener) favChangeListener(name);
     return on;
   }
+  /* 登录前想收藏的标签：由 account.js 写入 localStorage，登录完成后消费 */
+  function takePending() {
+    try {
+      const v = localStorage.getItem(K.pendingFav);
+      if (v) localStorage.removeItem(K.pendingFav);
+      return v;
+    } catch (e) { return null; }
+  }
+  let accountChangeListener = null;
+  function onAccountChange(fn) { accountChangeListener = fn; }
+  function setAccountUser(name) {
+    accountUser = name || null;
+    syncFavCount();
+    if (favChangeListener) favChangeListener(null);
+    if (accountChangeListener) accountChangeListener(accountUser);
+  }
   function favCount() { return readFavs().length; }
+  /* 登录时并入游客期收藏 */
+  function claimGuestFavs(user) {
+    const guest = readFavsFor(null);
+    if (!guest.length) return 0;
+    const own = readFavsFor(user || accountUser);
+    let moved = 0;
+    guest.forEach((n) => { if (own.indexOf(n) === -1) { own.push(n); moved++; } });
+    writeFavsFor(user || accountUser, own);
+    writeFavsFor(null, []);
+    return moved;
+  }
   function syncFavCount() {
     const el = document.getElementById('favCount');
     if (!el) return;
@@ -142,6 +199,56 @@
         toast(next === 'dark' ? '已切换到深色模式' : '已切换到浅色模式');
       });
     }
+  }
+
+  /* 示例里的相对资源路径转成基于当前页面的绝对地址：
+     预览区用 iframe srcdoc 渲染，绝对地址可避免相对基准差异，
+     也让直接双击打开网页（file://）时同样能取到本站文件。 */
+  function absolutizeAssets(html) {
+    if (!html) return html;
+    return html.replace(/(\s(?:src|poster)\s*=\s*)(["'])(?!https?:|data:|#|\/\/)([^"']+)\2/gi, function (all, pre, q, rel) {
+      try { return pre + q + new URL(rel, document.baseURI).href + q; } catch (e) { return all; }
+    });
+  }
+
+  /* ---------- 可取值说明（属性词条的 vals 字段） ---------- */
+  function renderVals(t) {
+    let wrap = document.getElementById("mValsWrap");
+    const list = Array.isArray(t.vals) ? t.vals : [];
+    if (!wrap) {
+      if (!list.length) return;
+      wrap = document.createElement("div");
+      wrap.id = "mValsWrap";
+      const h = document.createElement("h4");
+      h.textContent = "可取值";
+      const hint = document.createElement("span");
+      hint.className = "muted";
+      hint.style.cssText = "font-size:11px;font-weight:400;letter-spacing:0;text-transform:none";
+      hint.textContent = "常见写法与使用限制";
+      h.appendChild(hint);
+      const ul = document.createElement("ul");
+      ul.className = "m-vals";
+      ul.id = "mVals";
+      wrap.appendChild(h);
+      wrap.appendChild(ul);
+      const anchor = document.getElementById("mExampleWrap");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor);
+      else { const body = document.querySelector(".modal-body"); if (body) body.appendChild(wrap); }
+    }
+    if (!list.length) { wrap.style.display = "none"; return; }
+    wrap.style.display = "";
+    const ul = document.getElementById("mVals");
+    ul.textContent = "";
+    list.forEach((row) => {
+      const li = document.createElement("li");
+      const code = document.createElement("code");
+      code.textContent = String(row[0]);
+      const note = document.createElement("span");
+      note.textContent = String(row[1]);
+      li.appendChild(code);
+      li.appendChild(note);
+      ul.appendChild(li);
+    });
   }
 
   /* ---------- 预览文档（统一渲染外壳） ---------- */
@@ -197,7 +304,7 @@
     const syn = document.getElementById('mSyntax');
     if (syn) syn.textContent = t.syntax;
     const pv = document.getElementById('mPreview');
-    if (pv) pv.srcdoc = previewDoc(t.demo || t.syntax);
+    if (pv) pv.srcdoc = previewDoc(absolutizeAssets(t.demo || t.syntax));
 
     /* 完整实例区（没有实例时整块隐藏） */
     const exWrap = document.getElementById('mExampleWrap');
@@ -208,7 +315,7 @@
       exWrap.style.display = has ? '' : 'none';
       if (has) {
         ex.textContent = t.example;
-        exPv.srcdoc = previewDoc(t.example);
+        exPv.srcdoc = previewDoc(absolutizeAssets(t.example));
       } else {
         ex.textContent = '';
         exPv.srcdoc = '';
@@ -218,6 +325,7 @@
     /* 弹层里的复制按钮：优先复制完整实例 */
     modal._copyTarget = (t.example && t.example.trim()) ? t.example : t.syntax;
 
+    renderVals(t);
     syncModalFav();
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
@@ -245,18 +353,30 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     bind('mFav', () => {
       if (!modalTag) return;
+      const loggedIn = !!accountUser;
       toggleFav(modalTag);
-      syncModalFav();
-      if (favChangeListener) favChangeListener(modalTag);
+      if (loggedIn) syncModalFav();
     });
     bind('mCopy', () => {
       const modal = document.getElementById('modal');
       if (modal && modal._copyTarget) copyText(modal._copyTarget, '实例代码已复制到剪贴板');
     });
+
+    /* 送入实验室：把当前实例代码写入草稿并跳转，与课程讲解页共用同一通道 */
+    bind('mToLab', () => {
+      const modal = document.getElementById('modal');
+      const code = modal && modal._copyTarget;
+      if (!code) return;
+      setLabDraft(code);
+      window.location.href = 'lab.html';
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
     });
   }
+
+  /* 供账户变化时刷新弹层星标 */
+  function refreshModalFav() { if (modalTag) syncModalFav(); }
 
   /* ---------- 导航滚动状态 ---------- */
   function initNav() {
@@ -304,22 +424,45 @@
 
   /* ---------- 导出 ---------- */
   function initBoot() {
+    migrateLegacyFavs();
     initTheme();
     initNav();
     initModal();
     initReveal();
     syncFavCount();
+    const A = window.TAGBOOK_ACCOUNT;
+    if (A && A.currentUser) setAccountUser(A.currentUser());
+  }
+  /* 账户模块（account.js）在自身启动完成后回调 */
+  function afterAccountReady() {
+    migrateLegacyFavs();
+    const A = window.TAGBOOK_ACCOUNT;
+    setAccountUser(A && A.currentUser ? A.currentUser() : null);
+    /* 未登录时保留暂存项，等登录成功再消费 */
+    const pend = accountUser ? takePending() : null;
+    if (pend && accountUser) {
+      if (!isFav(pend)) {
+        const list = readFavs();
+        list.push(pend);
+        writeFavsFor(accountUser, list);
+        syncFavCount();
+        if (favChangeListener) favChangeListener(pend);
+        toast('已收藏 <' + pend + '>');
+      }
+    }
   }
 
   window.TAGBOOK_APP = {
     KEYS: K,
-    escapeHtml, toast, copyText, previewDoc, STAR_SVG,
+    escapeHtml, toast, copyText, previewDoc, absolutizeAssets, renderVals, STAR_SVG,
     getTags, getCats, getCustomTags, getCustomCats, catName, findTag,
     saveCustomTags, saveCustomCats,
-    readFavs, isFav, toggleFav, favCount, syncFavCount, onFavChange,
+    readFavs, isFav, toggleFav, favCount, syncFavCount, onFavChange, isLoggedIn,
+    readFavsFor, writeFavsFor, setAccountUser, onAccountChange,
+    claimGuestFavs, migrateLegacyFavs, afterAccountReady,
     initTheme, setTheme, initBoot, initReveal, initNav,
     openModal, closeModal,
-    isAdmin, setAdmin,
+    isAdmin, setAdmin, refreshModalFav,
     setLabDraft, takeLabDraft
   };
 })();

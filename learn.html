@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>课程讲解 · 标签簿</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2238%22 fill=%22%23e87a4e%22/></svg>">
-<meta name="description" content="按课堂上会卡住的顺序，把常用标签分成四课讲清楚：每一课都有讲解、代码和实时预览。">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<meta name="description" content="按页面编写的实际流程组织四课内容：结构标签、文字排版、列表表格、表单与多媒体，均含示例代码与实时预览。">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/compat.css">
 </head>
 <body>
 
@@ -52,10 +55,10 @@
         <a href="index.html">首页</a><span class="sep">/</span><span>课程讲解</span>
       </div>
       <h1>课程讲解</h1>
-      <p class="lead">不按标签的字母顺序讲，按你写页面时会卡住的顺序讲：先搭骨架，再填文字，然后排列表和表格，最后做表单和多媒体。</p>
+      <p class="lead">按页面编写的实际流程组织内容：先搭建页面结构，再排布文字，随后是列表与表格，最后是表单与多媒体。</p>
       <div class="hero-meta">
         <span class="count-pill">4 课 · 每课都有代码和实时预览</span>
-        <span class="count-pill">看完可以直接去实验室改</span>
+        <span class="count-pill">示例代码可载入实验室</span>
       </div>
     </div>
   </section>
@@ -67,17 +70,17 @@
       <section class="lesson reveal" id="lesson-1">
         <div class="lesson-side">
           <div class="lesson-no">LESSON 01</div>
-          <h2>先搭骨架：页面的结构标签</h2>
-          <p class="lesson-desc">拿到一个页面先别急着写内容，先用结构标签把"骨架"搭出来——哪里是页头、哪里是导航、哪里是正文、哪里是页脚。骨架清晰了，后面填什么都顺。</p>
+          <h2>页面结构：骨架标签</h2>
+          <p class="lesson-desc">编写页面前，先使用结构标签划分区域：页头、导航、正文与页脚。结构清晰，后续填写内容与编写样式都会更顺利。</p>
           <div class="lesson-tags">
             <code>header</code><code>nav</code><code>main</code><code>section</code><code>aside</code><code>footer</code><code>div</code>
           </div>
         </div>
         <div class="lesson-body">
           <div class="lesson-block">
-            <h4>为什么要有这些标签</h4>
-            <p>它们长得都像 div，但语义不同：搜索引擎和读屏软件靠 <code>&lt;nav&gt;</code> 认导航、靠 <code>&lt;main&gt;</code> 认正文。写页面时先想清楚每个区域的"身份"，再选对应的标签，而不是一律用 div 糊。</p>
-            <p>记忆口诀：一页只有一个 main；header 和 footer 可以有多个（页面的、区块的都行）；aside 放补充内容。</p>
+            <h4>结构标签的意义</h4>
+            <p>它们长得都像 div，但语义不同：搜索引擎和读屏软件靠 <code>&lt;nav&gt;</code> 认导航、靠 <code>&lt;main&gt;</code> 认正文。应根据区域功能选择对应标签，避免一律使用 div。</p>
+            <p>要点：每个页面仅包含一个 main；header 与 footer 可以出现多个；aside 用于补充内容。</p>
           </div>
           <div class="lesson-code-box">
             <div class="lesson-block"><h4>示例代码</h4></div>
@@ -102,10 +105,10 @@
           </div>
           <div class="lesson-block tip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v.01M12 11v5"></path></svg>
-            <span>易错点：main 不要嵌套在另一个 main 里；div 是"没有语义"的兜底容器，能用语义标签就优先用语义标签。</span>
+            <span>注意：main 不能嵌套使用；div 为无语义容器，应优先选用语义标签。</span>
           </div>
           <div class="lesson-actions">
-            <button class="btn-primary" data-to-lab>&#8203;去实验室改一改
+            <button class="btn-primary" data-to-lab>&#8203;在实验室中继续
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </button>
           </div>
@@ -117,20 +120,20 @@
         <div class="lesson-side">
           <div class="lesson-no">LESSON 02</div>
           <h2>文字表达：标题、段落与强调</h2>
-          <p class="lesson-desc">网页里 80% 的内容是文字。这课讲清楚标题层级怎么排、段落和换行差在哪、加粗和斜体该用哪个标签。</p>
+          <p class="lesson-desc">网页内容以文字为主。本课说明标题层级的组织方式、段落与换行的区别，以及强调语义的正确用法。</p>
           <div class="lesson-tags">
             <code>h1~h6</code><code>p</code><code>strong</code><code>em</code><code>span</code><code>br</code><code>blockquote</code><code>code</code>
           </div>
         </div>
         <div class="lesson-body">
           <div class="lesson-block">
-            <h4>标题层级别跳级</h4>
-            <p>h1 是页面主标题，一页通常只用一个；下面的小节用 h2，再往下 h3、h4。不要因为"想要字小一点"就从 h2 直接跳到 h5——大小应该交给 CSS 控制，标签只负责层级。</p>
+            <h4>标题层级应连续</h4>
+            <p>h1 是页面主标题，一页通常只用一个；下面的小节用 h2，再往下 h3、h4。不应为控制字号而跳级使用标题标签：视觉样式由 CSS 负责，标签仅表达层级关系。</p>
           </div>
           <div class="lesson-block">
-            <h4>strong 和 em，不是"粗体标签"和"斜体标签"</h4>
-            <p><code>&lt;strong&gt;</code> 表示"这里重要"，<code>&lt;em&gt;</code> 表示"这里语气要强调"，浏览器只是默认把它们渲染成粗体和斜体。如果你只是想换个颜色或字体大小，用 span 加样式，别滥用 strong。</p>
-            <p>另外记住：<code>&lt;br&gt;</code> 是换行（还在同一段里），<code>&lt;p&gt;</code> 是分段（中间会有段落间距）。</p>
+            <h4>strong 与 em 表达语义而非样式</h4>
+            <p><code>&lt;strong&gt;</code> 表示内容重要，<code>&lt;em&gt;</code> 表示语气强调，浏览器仅默认将其渲染为粗体与斜体。若只需视觉调整，应使用 span 配合 CSS，避免过度使用 strong。</p>
+            <p>另外记住：<code>&lt;br&gt;</code> 为段内换行（仍属同一段落），<code>&lt;p&gt;</code> 为分段，段落之间保留间距。</p>
           </div>
           <div class="lesson-code-box">
             <div class="lesson-block"><h4>示例代码</h4></div>
@@ -149,10 +152,10 @@
           </div>
           <div class="lesson-block tip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v.01M12 11v5"></path></svg>
-            <span>易错点：HTML 源码里的换行和连续空格不会显示，想换行用 br，想分段用 p。手敲很多空格是没用的。</span>
+            <span>注意：源码中的换行与连续空格不影响显示效果；换行使用 br，分段使用 p。</span>
           </div>
           <div class="lesson-actions">
-            <button class="btn-primary" data-to-lab>去实验室改一改
+            <button class="btn-primary" data-to-lab>在实验室中继续
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </button>
           </div>
@@ -164,19 +167,19 @@
         <div class="lesson-side">
           <div class="lesson-no">LESSON 03</div>
           <h2>条理分明：列表与表格</h2>
-          <p class="lesson-desc">购物清单、操作步骤、成绩单——凡是"多条内容"的数据，都有专门的标签。这课讲 ul / ol / dl 怎么选，以及表格的行列结构。</p>
+          <p class="lesson-desc">清单、步骤、成绩单等成组数据都有对应标签。本课说明 ul / ol / dl 的选用原则，以及表格的行列结构。</p>
           <div class="lesson-tags">
             <code>ul</code><code>ol</code><code>li</code><code>dl</code><code>dt</code><code>dd</code><code>table</code><code>tr</code><code>th</code><code>td</code>
           </div>
         </div>
         <div class="lesson-body">
           <div class="lesson-block">
-            <h4>三种列表怎么选</h4>
-            <p>条目没有先后顺序用 <code>&lt;ul&gt;</code>（购物清单）；有先后顺序用 <code>&lt;ol&gt;</code>（操作步骤）；"名词 + 解释"成对出现用 <code>&lt;dl&gt;</code>（术语表）。它们里面的每一项都必须写成 <code>&lt;li&gt;</code>（dl 里是 dt/dd）。</p>
+            <h4>三种列表的选用</h4>
+            <p>条目无先后顺序时用 <code>&lt;ul&gt;</code>（购物清单）；有先后顺序时用 <code>&lt;ol&gt;</code>（操作步骤）；名词与解释成对出现时用 <code>&lt;dl&gt;</code>（术语表）。它们里面的每一项都必须写成 <code>&lt;li&gt;</code>（dl 里是 dt/dd）。</p>
           </div>
           <div class="lesson-block">
-            <h4>表格是"一行一行"写的</h4>
-            <p>先写 <code>&lt;tr&gt;</code>（一行），行里再放 <code>&lt;th&gt;</code>（表头格）或 <code>&lt;td&gt;</code>（数据格）。先想清楚表格有几行几列，再一行一行填，比直接堆 td 不容易乱。</p>
+            <h4>表格按行组织</h4>
+            <p>先写 <code>&lt;tr&gt;</code>（一行），行里再放 <code>&lt;th&gt;</code>（表头格）或 <code>&lt;td&gt;</code>（数据格）。先确定表格的行列结构，再逐行填写，比直接堆叠 td 更不易出错。</p>
           </div>
           <div class="lesson-code-box">
             <div class="lesson-block"><h4>示例代码</h4></div>
@@ -200,10 +203,10 @@
           </div>
           <div class="lesson-block tip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v.01M12 11v5"></path></svg>
-            <span>易错点：li 不能直接放在 ul 外面；td 和 th 只能出现在 tr 里。结构错了浏览器会"自作主张"帮你补，反而更乱。</span>
+            <span>注意：li 必须位于 ul/ol 内部，td 与 th 只能出现在 tr 中。结构错误时浏览器会自动修正，易导致布局偏差。</span>
           </div>
           <div class="lesson-actions">
-            <button class="btn-primary" data-to-lab>去实验室改一改
+            <button class="btn-primary" data-to-lab>在实验室中继续
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </button>
           </div>
@@ -214,21 +217,21 @@
       <section class="lesson reveal" id="lesson-4">
         <div class="lesson-side">
           <div class="lesson-no">LESSON 04</div>
-          <h2>和用户打交道：表单与多媒体</h2>
-          <p class="lesson-desc">登录框、搜索框、问卷——全靠表单标签；图片、音频、视频则是页面的"血肉"。这课把输入控件和多媒体标签一次讲清。</p>
+          <h2>表单与多媒体：交互输入</h2>
+          <p class="lesson-desc">登录、搜索与问卷均依赖表单标签；图片、音频与视频属于页面多媒体内容。本课涵盖输入控件与多媒体标签。</p>
           <div class="lesson-tags">
             <code>form</code><code>input</code><code>label</code><code>select</code><code>textarea</code><code>button</code><code>img</code><code>audio</code><code>video</code>
           </div>
         </div>
         <div class="lesson-body">
           <div class="lesson-block">
-            <h4>input 的 type 决定它是什么</h4>
+            <h4>input 的 type 决定控件形态</h4>
             <p>同样是 <code>&lt;input&gt;</code>，type="text" 是文本框、type="password" 会打码、type="date" 直接弹日历。想让用户从固定选项里选，用 select 加 option；想让人写长段文字，用 textarea。</p>
-            <p>label 的 for 属性指向输入框的 id，点文字就能聚焦输入框——手机上特别好用。</p>
+            <p>label 的 for 属性指向输入框的 id，点击文字即可聚焦对应输入控件，在移动设备上尤为实用。</p>
           </div>
           <div class="lesson-block">
-            <h4>图片要写 alt</h4>
-            <p><code>&lt;img&gt;</code> 的 alt 写图片说明：图片加载失败时显示它，读屏软件也靠它朗读。视频和音频记得加 controls，不然用户没有播放按钮。</p>
+            <h4>alt 属性的作用</h4>
+            <p><code>&lt;img&gt;</code> alt 属性用于填写图片说明：图片加载失败时显示该文字，读屏软件也依赖它进行朗读。video 与 audio 需设置 controls 属性才会显示播放控件。</p>
           </div>
           <div class="lesson-code-box">
             <div class="lesson-block"><h4>示例代码</h4></div>
@@ -255,10 +258,10 @@
           </div>
           <div class="lesson-block tip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v.01M12 11v5"></path></svg>
-            <span>易错点：button 在 form 里默认会提交表单，做交互按钮时写成 type="button"；input 是自闭合标签，不用写结束标签。</span>
+            <span>注意：button 位于 form 中时默认提交表单，用于交互时应设置 type="button"；input 为空元素，无需闭合标签。</span>
           </div>
           <div class="lesson-actions">
-            <button class="btn-primary" data-to-lab>去实验室改一改
+            <button class="btn-primary" data-to-lab>在实验室中继续
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </button>
           </div>
@@ -275,7 +278,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a href="index.html" class="logo"><span class="logo-dot"></span>标签簿</a>
-        <p>面向 Web 初学者的标签速查工具。按功能反查标签，看一眼语法，改一改就能用。</p>
+        <p>面向 Web 初学者的标签速查工具。按功能反查标签，提供语法、示例与实时预览。</p>
       </div>
       <div>
         <h4>页面</h4>
@@ -308,8 +311,10 @@
   <span id="toastText">已复制</span>
 </div>
 
+<script src="assets/js/compat.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
+    <script src="assets/js/account.js"></script>
 <script src="assets/js/learn.js"></script>
 </body>
 </html>

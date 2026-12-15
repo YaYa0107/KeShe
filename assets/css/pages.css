@@ -100,7 +100,8 @@
 .fav-empty .empty-star {
   width: 52px; height: 52px;
   margin: 0 auto 18px;
-  display: grid; place-items: center;
+  display: grid; align-items: center;
+  justify-items: center;
   border-radius: 16px;
   background: var(--accent-soft);
   color: var(--accent);
@@ -120,7 +121,8 @@
 .fav-remove {
   width: 28px; height: 28px;
   flex-shrink: 0;
-  display: grid; place-items: center;
+  display: grid; align-items: center;
+  justify-items: center;
   border-radius: 8px;
   color: var(--ink-3);
   transition: all 0.2s var(--ease);
@@ -133,6 +135,7 @@
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: 26px;
+  grid-gap: 26px;
   padding: 30px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -164,7 +167,8 @@
   border: 1px solid var(--line);
   color: var(--ink-2);
 }
-.lesson-body { display: grid; gap: 16px; min-width: 0; }
+.lesson-body { display: grid; gap: 16px;
+ grid-gap: 16px; min-width: 0; }
 .lesson-block h4 {
   font-size: 12px;
   font-weight: 700;
@@ -212,7 +216,8 @@
 .admin-gate {
   min-height: 100vh;
   display: grid;
-  place-items: center;
+  align-items: center;
+  justify-items: center;
   padding: 24px;
 }
 .gate-card {
@@ -226,7 +231,8 @@
 }
 .gate-card .gate-icon {
   width: 44px; height: 44px;
-  display: grid; place-items: center;
+  display: grid; align-items: center;
+  justify-items: center;
   border-radius: 13px;
   background: var(--accent-soft);
   color: var(--accent-deep);
@@ -245,7 +251,10 @@
 
 .admin-bar {
   position: fixed;
-  inset: 0 0 auto 0;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: 0;
   z-index: 60;
   height: 58px;
   display: flex;
@@ -280,6 +289,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
+  grid-gap: 14px;
   margin-bottom: 34px;
 }
 .stat {
@@ -302,6 +312,7 @@
   display: grid;
   grid-template-columns: 400px 1fr;
   gap: 22px;
+  grid-gap: 22px;
   align-items: start;
 }
 
@@ -350,7 +361,8 @@
   min-height: 64px;
 }
 .field .f-help { font-size: 11.5px; color: var(--ink-3); margin-top: 5px; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+ grid-gap: 12px; }
 
 .admin-preview-box {
   border: 1px solid var(--line);
@@ -465,7 +477,8 @@
 }
 .custom-cat-item button {
   width: 16px; height: 16px;
-  display: grid; place-items: center;
+  display: grid; align-items: center;
+  justify-items: center;
   border-radius: 50%;
   color: var(--ink-3);
 }
@@ -490,11 +503,154 @@
 @media (max-width: 1000px) {
   .admin-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .lesson { grid-template-columns: 1fr; gap: 18px; }
+  .lesson { grid-template-columns: 1fr; gap: 18px; grid-gap: 18px; }
 }
 @media (max-width: 760px) {
   .page-hero { padding: 118px 0 36px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .lab-full .lab-editor, .lab-full .lab-preview { min-height: 210px; }
   .admin-bar .ab-left span.ab-title { display: none; }
+}
+
+
+/* ---------- 账户入口与登录面板 ---------- */
+.user-chip {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 13px;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel);
+  cursor: pointer;
+  transition: all 0.24s var(--ease);
+}
+.user-chip:hover { border-color: var(--accent); color: var(--accent-deep); }
+.user-chip.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.user-chip .u-name { max-width: 104px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-chip .u-caret {
+  width: 6px; height: 6px;
+  margin-left: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.user-menu {
+  position: fixed;
+  z-index: 95;
+  min-width: 214px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  box-shadow: var(--shadow-lg);
+}
+.user-menu .um-head {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 10px 6px;
+  font-size: 11.5px; color: var(--ink-3);
+}
+.user-menu .um-head strong { font-size: 14px; color: var(--ink); }
+.user-menu .um-row {
+  padding: 0 10px 8px;
+  font-size: 11.5px; color: var(--ink-3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.user-menu .um-logout {
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 13px;
+  text-align: left;
+  color: #c0413f;
+  border: 0; border-radius: var(--r-sm);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s var(--ease);
+}
+.user-menu .um-logout:hover { background: rgba(192, 65, 63, 0.08); }
+
+.auth-modal .auth-card { max-width: 408px; padding: 22px 24px 24px; }
+.auth-modal .auth-card .m-name { font-size: 17px; }
+.auth-note { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.6; }
+.auth-close { border: 0; background: transparent; }
+.auth-tabs {
+  display: flex; gap: 4px;
+  margin: 16px 0 18px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+}
+.auth-tabs button {
+  flex: 1;
+  padding: 8px 0;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-3);
+  border: 0; border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.22s var(--ease);
+}
+.auth-tabs button.is-on { color: var(--ink); background: var(--panel); box-shadow: var(--shadow-sm); }
+.auth-submit { width: 100%; justify-content: center; margin-top: 4px; }
+.auth-foot {
+  margin: 16px 0 0;
+  font-size: 11.5px; line-height: 1.7;
+  color: var(--ink-3);
+  text-align: center;
+}
+.auth-modal .field { margin-bottom: 12px; }
+.auth-modal .gate-err { font-size: 12.5px; margin: 2px 0 10px; }
+
+.fav-login-tip {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.fav-login-tip .btn-ghost { font-size: 13px; padding: 9px 16px; }
+/* ---------- 弹层：可取值说明 ---------- */
+.m-vals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  grid-gap: 7px;
+}
+.m-vals li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  grid-template-columns: minmax(96px, auto) 1fr;
+  gap: 4px 12px;
+  grid-gap: 4px 12px;
+  align-items: baseline;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--line);
+}
+.m-vals li:last-child { border-bottom: 0; padding-bottom: 0; }
+.m-vals code {
+  font-size: 11.5px;
+  line-height: 1.6;
+  padding: 2px 7px;
+  border-radius: var(--r-sm);
+  background: var(--code-bg);
+  color: var(--accent-deep);
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+  justify-self: start;
+  word-break: break-all;
+}
+.m-vals span {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+@media (max-width: 640px) {
+  .m-vals li { grid-template-columns: 1fr; gap: 3px; grid-gap: 3px; }
 }

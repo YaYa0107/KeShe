@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>收藏夹 · 标签簿</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2238%22 fill=%22%23e87a4e%22/></svg>">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <meta name="description" content="你在标签簿里收藏的标签都在这里，随时回看语法与示例。">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/compat.css">
 </head>
 <body>
 
@@ -55,7 +58,7 @@
       <p class="lead"></p>
       <div class="hero-meta">
         <span class="count-pill" id="favTotal">共收藏 0 个标签</span>
-        <span class="count-pill">收藏记录只保存在本机浏览器</span>
+        <span class="count-pill" id="favOwnerPill">收藏记录保存于本机浏览器</span>
       </div>
     </div>
   </section>
@@ -67,9 +70,12 @@
         <div class="empty-star">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"></path></svg>
         </div>
-        <h3>收藏夹还是空的</h3>
-        <p>去首页搜索标签，或点标签卡右上角的星标，就能把它收进来。</p>
-        <a href="index.html" class="btn-primary">去首页逛逛
+        <h3>暂无收藏</h3>
+        <p id="favEmptyDesc">在首页搜索标签，或点击标签卡片右上角的星标按钮添加收藏。</p>
+        <div class="fav-login-tip" id="favTip" hidden>
+          <button type="button" class="btn-ghost" id="favLoginBtn">登录账户后收藏</button>
+        </div>
+        <a href="index.html" class="btn-primary">返回首页
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
       </div>
@@ -98,7 +104,7 @@
     <div class="modal-body">
       <div>
         <h4>作用</h4>
-        <p id="mDesc" style="font-size:13.5px;line-height:1.75;color:var(--ink-2)"></p>
+        <p id="mDesc" style="font-size:13.5px;line-height:1.75;color:#55555f;color:var(--ink-2)"></p>
       </div>
       <div class="modal-split">
         <div>
@@ -124,6 +130,14 @@
     </div>
     <div class="modal-foot">
       <button class="btn-ghost" id="mFav"></button>
+      <button class="btn-ghost" id="mToLab" title="将当前实例代码载入实验室并继续编辑">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3h6"></path>
+          <path d="M10 3v5.5L5.6 17a2.1 2.1 0 0 0 1.9 3h9a2.1 2.1 0 0 0 1.9-3L14 8.5V3"></path>
+          <path d="M7.5 14h9"></path>
+        </svg>
+        送入实验室
+      </button>
       <button class="btn-primary" id="mCopy">
         复制实例
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"></path></svg>
@@ -138,7 +152,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a href="index.html" class="logo"><span class="logo-dot"></span>标签簿</a>
-        <p>面向 Web 初学者的标签速查工具。按功能反查标签，看一眼语法，改一改就能用。</p>
+        <p>面向 Web 初学者的标签速查工具。按功能反查标签，提供语法、示例与实时预览。</p>
       </div>
       <div>
         <h4>页面</h4>
@@ -171,9 +185,11 @@
   <span id="toastText">已复制</span>
 </div>
 
+<script src="assets/js/compat.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/examples.js?v=2"></script>
 <script src="assets/js/app.js"></script>
+    <script src="assets/js/account.js"></script>
 <script src="assets/js/favs.js?v=2"></script>
 </body>
 </html>

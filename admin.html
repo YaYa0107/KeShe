@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>管理员后台 · 标签簿</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2238%22 fill=%22%23e87a4e%22/></svg>">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <meta name="description" content="管理员在这里添加、编辑、删除可查询的标签内容，用户端会实时同步。">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/compat.css">
 </head>
 <body>
 
@@ -32,15 +35,15 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15" r="1.4"></circle></svg>
     </div>
     <h1>管理员登录</h1>
-    <p class="gate-tip">这里是内容管理端：添加的标签会立刻出现在用户端的搜索、分类与卡片里。<br>演示口令：<strong>admin123</strong></p>
+    <p class="gate-tip">内容管理端：添加的标签将同步至用户端的搜索、分类与标签卡片。<br>演示口令：<strong>admin123</strong></p>
     <form id="gateForm">
       <div class="field">
         <input type="password" id="gatePwd" placeholder="请输入管理员口令" autocomplete="off">
       </div>
       <button class="btn-primary" type="submit" style="width:100%;justify-content:center">进入后台</button>
-      <p class="gate-err" id="gateErr">口令不对，再想想（演示口令：admin123）</p>
+      <p class="gate-err" id="gateErr">口令错误（演示口令：admin123）</p>
     </form>
-    <p style="margin-top:16px;font-size:12px"><a href="index.html" style="color:var(--ink-3)">← 返回用户端首页</a></p>
+    <p style="margin-top:16px;font-size:12px"><a href="index.html" style="color:#8b8b95;color:var(--ink-3)">← 返回用户端首页</a></p>
   </div>
 </div>
 
@@ -71,7 +74,7 @@
                   <div class="field">
                     <label>标签名 <em>*</em></label>
                     <input type="text" id="fName" placeholder="如：mark" spellcheck="false">
-                    <p class="f-help">只写字母本身，不用尖括号</p>
+                    <p class="f-help">仅填写标签名，不含尖括号</p>
                   </div>
                   <div class="field">
                     <label>所属分类 <em>*</em></label>
@@ -85,12 +88,12 @@
                 </div>
                 <div class="field">
                   <label>作用说明 <em>*</em></label>
-                  <textarea id="fDesc" rows="2" placeholder="给初学者解释这个标签是干什么的"></textarea>
+                  <textarea id="fDesc" rows="2" placeholder="填写该标签的作用说明（显示于用户端）"></textarea>
                 </div>
                 <div class="field">
                   <label>功能关键词（搜"效果"用）</label>
                   <input type="text" id="fKeys" placeholder="用逗号分开，如：高亮, 标记, 荧光笔">
-                  <p class="f-help">用户在首页搜索框输入这些词，就能查到这个标签</p>
+                  <p class="f-help">用户检索这些关键词时，可命中该标签</p>
                 </div>
                 <div class="field">
                   <label>基础语法 <em>*</em></label>
@@ -102,7 +105,7 @@
                 </div>
                 <div class="field">
                   <label>完整实例（选填）</label>
-                  <textarea id="fExample" rows="5" placeholder="真实场景里的完整写法，保存后用户端弹层会显示这段代码和渲染效果"></textarea>
+                  <textarea id="fExample" rows="5" placeholder="完整示例代码，保存后在用户端弹层显示代码与渲染效果"></textarea>
                   <p class="f-help">选填。留空时用户端弹层只显示基础语法</p>
                 </div>
                 <div class="admin-preview-box">
@@ -150,7 +153,7 @@
           <!-- 数据管理 -->
           <div class="danger-zone reveal">
             <div class="dz-text">
-              <strong>数据管理</strong>：自定义内容保存在本机浏览器的 localStorage 里。换电脑或清浏览器缓存会丢失，重要数据请导出备份。
+              <strong>数据管理</strong>：自定义内容保存于本机浏览器的 localStorage 中。更换设备或清除浏览器缓存会导致数据丢失，请及时导出备份。
             </div>
             <div class="dz-actions">
               <button class="btn-ghost" id="exportBtn" type="button">导出 JSON</button>
@@ -171,8 +174,10 @@
   <span id="toastText">已复制</span>
 </div>
 
+<script src="assets/js/compat.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
+    <script src="assets/js/account.js"></script>
 <script src="assets/js/admin.js"></script>
 </body>
 </html>

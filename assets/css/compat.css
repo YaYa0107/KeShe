@@ -1,0 +1,78 @@
+/* ============================================================
+   兼容性样式层（渐进增强回退）
+   由 compat.js 运行时探测旧内核浏览器后启用（html.no-flexgap）。
+   现代浏览器不会添加该类，本文件全部布局回退均不生效，
+   渲染与 main.css / pages.css 完全一致。
+   布局回退语义：flex 容器 gap → 子元素 margin（列向用 margin-top，
+   行向用 margin-left，可换行容器用右/下 margin 近似）。
+   ============================================================ */
+
+
+/* ---------- HTML5 结构性元素显示模式 ----------
+   IE10 / IE11 与旧版 Edge 默认把这些元素按 inline 渲染；
+   借专用媒体查询定位旧内核，现代浏览器不会匹配本块。 ---------- */
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  article, section, nav, header, footer, aside, main, figure, figcaption {
+    display: block;
+  }
+}
+
+/* ---------- flex 容器 gap 不支持时的 margin 等价布局 ---------- */
+html.no-flexgap .nav-inner > * + * { margin-left: 24px; }
+html.no-flexgap .logo > * + * { margin-left: 9px; }
+html.no-flexgap .nav-links > * + * { margin-left: 30px; }
+html.no-flexgap .nav-right > * + * { margin-left: 10px; }
+html.no-flexgap .fav-link > * + * { margin-left: 7px; }
+html.no-flexgap .btn-primary > * + * { margin-left: 8px; }
+html.no-flexgap .badge > * + * { margin-left: 8px; }
+html.no-flexgap .search-box > * + * { margin-left: 6px; }
+html.no-flexgap .search-go > * + * { margin-left: 7px; }
+html.no-flexgap .hints > * { margin: 0 8px 8px 0; }
+html.no-flexgap .sec-head > * + * { margin-left: 30px; }
+html.no-flexgap .link-more > * + * { margin-left: 7px; }
+html.no-flexgap .cat > * + * { margin-top: 8px; }
+html.no-flexgap .filter-bar > * { margin: 0 8px 8px 0; }
+html.no-flexgap .tag-card > * + * { margin-top: 12px; }
+html.no-flexgap .pager > * { margin: 0 6px 6px 0; }
+html.no-flexgap .pager-btn > * + * { margin-left: 5px; }
+html.no-flexgap .tag-top > * + * { margin-left: 10px; }
+html.no-flexgap .lab-bar .dots > * + * { margin-left: 5px; }
+html.no-flexgap .lab-foot > * + * { margin-left: 16px; }
+html.no-flexgap .cta-actions > * { margin: 0 12px 12px 0; }
+html.no-flexgap .btn-ghost > * + * { margin-left: 8px; }
+html.no-flexgap .foot ul > * + * { margin-top: 9px; }
+html.no-flexgap .foot-bottom > :not(:last-child) { margin-right: 16px; }
+html.no-flexgap .foot-bottom .status > * + * { margin-left: 6px; }
+html.no-flexgap .modal-head > * + * { margin-left: 16px; }
+html.no-flexgap .modal-head .m-meta > * + * { margin-left: 8px; }
+html.no-flexgap .modal-foot > * + * { margin-left: 10px; }
+html.no-flexgap .toast > * + * { margin-left: 9px; }
+html.no-flexgap .page-hero .crumb > * + * { margin-left: 8px; }
+html.no-flexgap .page-hero .hero-meta > * { margin: 0 10px 10px 0; }
+html.no-flexgap .lab-toolbar > * { margin: 0 8px 8px 0; }
+html.no-flexgap .lab-actions > * { margin: 0 10px 10px 0; }
+html.no-flexgap .lesson-tags > * { margin: 0 6px 6px 0; }
+html.no-flexgap .lesson-block.tip > * + * { margin-left: 10px; }
+html.no-flexgap .lesson-actions > * { margin: 0 10px 10px 0; }
+html.no-flexgap .admin-bar .wrap > * + * { margin-left: 16px; }
+html.no-flexgap .admin-bar .ab-left > * + * { margin-left: 10px; }
+html.no-flexgap .admin-bar .ab-right > * + * { margin-left: 8px; }
+html.no-flexgap .panel-head > * + * { margin-left: 12px; }
+html.no-flexgap .form-actions > * { margin: 0 10px 10px 0; }
+html.no-flexgap .btn-danger > * + * { margin-left: 8px; }
+html.no-flexgap .t-actions > * + * { margin-left: 6px; }
+html.no-flexgap .custom-cat-list > * { margin: 0 8px 8px 0; }
+html.no-flexgap .custom-cat-item > * + * { margin-left: 7px; }
+html.no-flexgap .danger-zone > :not(:last-child) { margin-right: 14px; }
+html.no-flexgap .danger-zone .dz-actions > * { margin: 0 8px 8px 0; }
+html.no-flexgap .user-chip > * + * { margin-left: 6px; }
+html.no-flexgap .user-menu .um-head > * + * { margin-top: 2px; }
+html.no-flexgap .auth-tabs > * + * { margin-left: 4px; }
+html.no-flexgap .fav-login-tip > * { margin: 0 10px 10px 0; }
+
+/* 断点内 gap 变化同步回退（含方向/换行切换时的归零重置）*/
+@media (max-width: 760px) {
+  html.no-flexgap .search-box > * { margin-left: 0; margin: 0 10px 10px 0; }
+  html.no-flexgap .sec-head > * + * { margin-left: 0; margin-top: 18px; }
+  html.no-flexgap .lab-foot > * + * { margin-left: 0; margin-top: 14px; }
+}

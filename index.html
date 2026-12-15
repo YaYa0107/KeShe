@@ -3,17 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>标签簿 · Web 标签速查工具</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2238%22 fill=%22%23e87a4e%22/></svg>"
-    />
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <meta
       name="description"
-      content="标签簿是面向 Web 初学者的标签速查工具：输入你想实现的效果，直接查到对应的 HTML 标签、基础语法与实时预览。"
+      content="面向 Web 初学者的 HTML 标签速查工具，支持按功能关键词检索，提供基础语法、完整示例与实时预览。"
     />
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/pages.css" />
+    <link rel="stylesheet" href="assets/css/compat.css" />
   </head>
   <body>
     <!-- ========== 导航 ========== -->
@@ -93,13 +93,12 @@
           <span class="badge"><span class="pulse"></span>面向 Web 初学者的标签速查工具</span>
 
           <h1 class="h-xl">
-            <span class="title-line">记不住的标签，</span><br />
-            <span class="title-line dim">查一下就好。</span>
+            <span class="title-line">标签语法与用法，</span><br />
+            <span class="title-line dim">按需查阅。</span>
           </h1>
 
           <p class="lead">
-            不用翻两小时教程。输入一句你想实现的效果，或者直接输入标签名，
-            标签簿会告诉你该用哪个标签、怎么写、长什么样。
+            输入目标效果或标签名称，即可获得对应标签、基础语法与渲染预览。
           </p>
 
           <!-- 搜索：结果直接落在下方，不跳页 -->
@@ -121,7 +120,7 @@
                   id="searchInput"
                   autocomplete="off"
                   spellcheck="false"
-                  placeholder="试试搜：让文字变粗 / 图片 / 横向排列"
+                  placeholder="搜索标签名或功能，如：加粗 / 图片 / 横向排列"
                   aria-label="搜索标签或想实现的效果"
                 />
                 <button class="search-go" id="searchGo">
@@ -152,7 +151,7 @@
             </div>
 
             <div class="hints">
-              <span class="hint-label">常搜</span>
+              <span class="hint-label">热门检索</span>
               <button class="chip" data-q="让文字变粗">让文字变粗</button>
               <button class="chip" data-q="插入图片">插入图片</button>
               <button class="chip" data-q="横向排列">横向排列</button>
@@ -169,11 +168,11 @@
           <div class="sec-head reveal">
             <div>
               <span class="eyebrow">分类</span>
-              <h2 class="h-lg">按用途找，比按字母找快</h2>
-              <p>八个分类覆盖初学者 90% 的日常使用场景，点一下只看这一类。</p>
+              <h2 class="h-lg">按功能分类查找</h2>
+              <p>八个分类覆盖 Web 课程的常见场景，点击可仅查看该分类。</p>
             </div>
             <a href="#tags" class="link-more">
-              直接看常用标签
+              浏览常用标签
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -196,8 +195,8 @@
           <div class="sec-head reveal">
             <div>
               <span class="eyebrow">常用标签</span>
-              <h2 class="h-lg">课上最常卡住的那些</h2>
-              <p>每条卡片给出标签名、一句话作用、基础语法；点卡片看完整示例和实时预览。</p>
+              <h2 class="h-lg">课程高频标签</h2>
+              <p>每张卡片给出标签名、作用说明与基础语法；点击卡片查看完整示例与实时预览。</p>
             </div>
             <span class="count-pill" id="tagTotal">共 0 个标签</span>
           </div>
@@ -214,10 +213,9 @@
           <div class="sec-head reveal">
             <div>
               <span class="eyebrow">实时预览</span>
-              <h2 class="h-lg">改一行代码，右边马上变</h2>
+              <h2 class="h-lg">编辑代码，实时预览</h2>
               <p>
-                左边是常用
-                HTML，随便改；右边是浏览器真实的渲染结果。看不懂的标签，改一下就知道它管什么。
+                左侧为常用的 HTML 代码，可直接编辑；右侧为浏览器实时渲染结果，修改标签即可观察对应变化。
               </p>
             </div>
             <a href="lab.html" class="link-more">
@@ -273,8 +271,7 @@
 
           <div class="lab-foot">
             <p class="lab-tip">
-              试试点开注释符号 <code>&lt;!-- --&gt;</code>，或者把 <code>&lt;ul&gt;</code> 换成
-              <code>&lt;ol&gt;</code>，看右边的编号怎么变。
+              例如将 <code>&lt;ul&gt;</code> 替换为 <code>&lt;ol&gt;</code>，预览区会立即变为有序列表。
             </p>
             <button class="btn-ghost" id="labReset">
               <svg
@@ -301,32 +298,32 @@
         <div class="wrap">
           <div class="sec-head reveal">
             <div>
-              <span class="eyebrow">怎么用</span>
-              <h2 class="h-lg">查一次，试一次，收一次</h2>
-              <p>不做课程，不讲大道理，只解决"这一步该写哪个标签"。</p>
+              <span class="eyebrow">使用方式</span>
+              <h2 class="h-lg">三步用法：检索 · 验证 · 收藏</h2>
+              <p>本站不提供课程教学，只解决页面编写中的标签选择问题。</p>
             </div>
           </div>
 
           <div class="steps reveal">
             <div class="step">
               <div class="step-no">STEP 01</div>
-              <h3>按效果查</h3>
+              <h3>按功能检索</h3>
               <p>
-                想不起来标签名没关系。写你想实现的效果——「让图片居中」「加一条分割线」——直接用功能关键词反查。
+                按功能关键词反查：输入期望效果，如「图片居中」「添加分割线」，无需记忆标签名称。
               </p>
             </div>
             <div class="step">
               <div class="step-no">STEP 02</div>
-              <h3>改一改试试</h3>
+              <h3>实时验证</h3>
               <p>
-                每张标签卡都能看语法、复制代码。想确认效果，扔进实验室，右边实时显示，改错了立刻看得出来。
+                每个标签均提供基础语法与可复制代码；将代码粘贴至实验室，可实时验证渲染效果。
               </p>
             </div>
             <div class="step">
               <div class="step-no">STEP 03</div>
-              <h3>收进收藏夹</h3>
+              <h3>收藏常用标签</h3>
               <p>
-                反复查的还是那几个标签。点星标收藏，下次打开直接看，收藏记录存在你自己的浏览器里。
+                常用标签可通过星标加入收藏；收藏记录保存于本地浏览器，便于随时查看。
               </p>
             </div>
           </div>
@@ -336,14 +333,14 @@
       <!-- ========== 底部 CTA ========== -->
       <section class="cta">
         <div class="wrap">
-          <h2 class="h-lg">下次再卡在某个标签上，<br />回来查一遍就行。</h2>
+          <h2 class="h-lg">需要标签用法时，<br />回来检索即可。</h2>
           <p class="lead">
-            收录 <span id="ctaCats">8</span> 个分类、<span id="ctaCount">79</span>
-            个常用标签，够你撑完这学期的页面。
+            收录 <span id="ctaCats">8</span> 个分类、<span id="ctaCount">152</span>
+            条标签与属性词条，覆盖 Web 课程学习所需。
           </p>
           <div class="cta-actions">
             <button class="btn-primary" id="ctaSearch">
-              搜一个标签试试
+              搜索标签
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -355,7 +352,7 @@
                 <path d="M5 12h14M13 6l6 6-6 6"></path>
               </svg>
             </button>
-            <a href="favorites.html" class="btn-ghost">打开我的收藏</a>
+            <a href="favorites.html" class="btn-ghost">前往收藏夹</a>
           </div>
         </div>
       </section>
@@ -367,7 +364,7 @@
         <div class="foot-grid">
           <div class="foot-brand">
             <a href="index.html" class="logo"><span class="logo-dot"></span>标签簿</a>
-            <p>面向 Web 初学者的标签速查工具。按功能反查标签，看一眼语法，改一改就能用。</p>
+            <p>面向 Web 初学者的标签速查工具。按功能反查标签，提供语法、示例与实时预览。</p>
           </div>
           <div>
             <h4>产品</h4>
@@ -429,7 +426,7 @@
         <div class="modal-body">
           <div>
             <h4>作用</h4>
-            <p id="mDesc" style="font-size: 13.5px; line-height: 1.75; color: var(--ink-2)"></p>
+            <p id="mDesc" style="font-size: 13.5px; line-height: 1.75; color: #55555f; color: var(--ink-2)"></p>
           </div>
           <div class="modal-split">
             <div>
@@ -486,6 +483,14 @@
             </svg>
             收藏
           </button>
+          <button class="btn-ghost" id="mToLab" title="将当前实例代码载入实验室并继续编辑">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"></path>
+              <path d="M10 3v5.5L5.6 17a2.1 2.1 0 0 0 1.9 3h9a2.1 2.1 0 0 0 1.9-3L14 8.5V3"></path>
+              <path d="M7.5 14h9"></path>
+            </svg>
+            送入实验室
+          </button>
           <button class="btn-primary" id="mCopy">
             复制实例
             <svg
@@ -519,9 +524,11 @@
       <span id="toastText">已复制</span>
     </div>
 
+    <script src="assets/js/compat.js"></script>
     <script src="assets/js/data.js"></script>
     <script src="assets/js/examples.js?v=2"></script>
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/account.js"></script>
     <script src="assets/js/main.js"></script>
   </body>
 </html>

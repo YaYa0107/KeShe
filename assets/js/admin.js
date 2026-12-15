@@ -103,7 +103,7 @@
       const newName = fNewCat.value.trim();
       if (!newName) return toast('请输入新分类的名称');
       const exists = APP.getCats().some((c) => c.name === newName);
-      if (exists) return toast('已有同名分类，请直接选择');
+      if (exists) return toast('已存在同名分类，请直接选择该分类');
       const cats = APP.getCustomCats();
       const newCat = { id: 'cat' + Date.now(), name: newName, short: '管理员添加的分类', _custom: true };
       cats.push(newCat);
@@ -116,7 +116,7 @@
     const dup = getTags().find((t) => t.name === name);
     if (dup && !editingIsCustom) {
       if (editingName === name) { /* 编辑自身，允许 */ }
-      else return toast('<' + name + '> 已存在，换个名字');
+      else return toast('<' + name + '> 已存在，请更换名称');
     }
 
     const keys = $('#fKeys').value.split(/[,，、]/).map((s) => s.trim()).filter(Boolean);
@@ -170,7 +170,7 @@
     }) : tags;
 
     if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:28px;color:var(--ink-3)">没有匹配的标签</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:28px;color:#8b8b95;color:var(--ink-3)">没有匹配的标签</td></tr>`;
       return;
     }
 
@@ -278,7 +278,7 @@
         const c = APP.getCustomCats().find((x) => x.id === btn.dataset.delcat);
         if (!c) return;
         const used = getTags().some((t) => t.cat === c.id);
-        if (used) return toast('「' + c.name + '」里还有标签，先删完或移走再删分类');
+        if (used) return toast('「' + c.name + '」下仍有标签，请先删除或移动这些标签');
         if (!confirm('确定删除分类「' + c.name + '」吗？')) return;
         APP.saveCustomCats(APP.getCustomCats().filter((x) => x.id !== c.id));
         fillCatSelect();
@@ -333,7 +333,7 @@
         const tags = Array.isArray(data.customTags) ? data.customTags : [];
         const cats = Array.isArray(data.customCats) ? data.customCats : [];
         const valid = tags.every((t) => t && t.name && t.cat && t.title && t.syntax);
-        if (!valid) { toast('文件格式不对：缺少必要字段'); return; }
+        if (!valid) { toast('导入失败：文件缺少必要字段'); return; }
         APP.saveCustomTags(tags);
         APP.saveCustomCats(cats);
         fillCatSelect();
@@ -342,7 +342,7 @@
         renderCustomCats();
         toast('已导入 ' + tags.length + ' 个标签、' + cats.length + ' 个分类');
       } catch (err) {
-        toast('导入失败：不是有效的 JSON 文件');
+        toast('导入失败：文件不是有效的 JSON');
       }
     };
     reader.readAsText(file);
@@ -350,7 +350,7 @@
   });
 
   $('#clearBtn').addEventListener('click', () => {
-    if (!confirm('将删除全部自定义标签和自定义分类，内置 ' + window.TAGBOOK_DATA.tags.length + ' 个标签不受影响。\n确定清空吗？')) return;
+    if (!confirm('将删除全部自定义标签和自定义分类，内置 ' + window.TAGBOOK_DATA.tags.length + ' 个标签不受影响。\n确定继续吗？')) return;
     APP.saveCustomTags([]);
     APP.saveCustomCats([]);
     resetForm();

@@ -14,12 +14,34 @@
   const grid = $('#favGrid');
   const empty = $('#favEmpty');
   const total = $('#favTotal');
+  const ownerPill = $('#favOwnerPill');
+  const tip = $('#favTip');
+  const emptyDesc = $('#favEmptyDesc');
+
+  /* 登录态相关文案：账户名、未登录提示 */
+  function syncLoginState() {
+    const A = window.TAGBOOK_ACCOUNT;
+    const user = A && A.currentUser ? A.currentUser() : null;
+    if (ownerPill) {
+      ownerPill.textContent = user
+        ? '当前显示账户「' + user + '」的收藏'
+        : '收藏记录按账户保存，登录后可收藏';
+    }
+    if (tip) tip.hidden = !!user;
+    if (emptyDesc && !user) emptyDesc.textContent = '登录账户后即可收藏标签；未登录状态仍可使用检索、预览与实验室。';
+    const btn = $('#favLoginBtn');
+    if (btn && A && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function () { A.openAuth('login', '登录后可收藏该标签'); });
+    }
+  }
 
   function render() {
     const favs = APP.readFavs();
     const tags = favs.map((n) => APP.findTag(n)).filter(Boolean);
 
     total.textContent = '共收藏 ' + tags.length + ' 个标签';
+    syncLoginState();
     empty.hidden = tags.length > 0;
     grid.innerHTML = '';
 

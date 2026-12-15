@@ -39,7 +39,7 @@
           <span class="cat-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CAT_ICONS[c.id] || FALLBACK_ICON}</svg>
           </span>
-          <span class="cat-name">${escapeHtml(c.name)}${c._custom ? ' <span style="color:var(--accent);font-size:9px">*</span>' : ''}</span>
+          <span class="cat-name">${escapeHtml(c.name)}${c._custom ? ' <span style="color:#e87a4e;color:var(--accent);font-size:9px">*</span>' : ''}</span>
           <span class="cat-count">${n} 个标签 · ${escapeHtml(c.short || '')}</span>
         </button>`;
     }).join('');
@@ -213,6 +213,11 @@
     });
   }
   APP.onFavChange(() => refreshFavButtons());
+  /* 登录 / 退出后，星标状态与弹层按钮同步刷新 */
+  APP.onAccountChange(() => {
+    refreshFavButtons();
+    if (APP.refreshModalFav) APP.refreshModalFav();
+  });
 
   /* ---------- 搜索 ---------- */
   const input = $('#searchInput');
@@ -223,18 +228,39 @@
   function searchTags(q) {
     const kw = q.trim().toLowerCase();
     if (!kw) return [];
+    const words = kw.split(' ').filter(Boolean);
+    const uniq = [];
+    words.forEach((w) => { if (uniq.indexOf(w) === -1) uniq.push(w); });
+    if (!uniq.length) return [];
     const tags = getTags();
-    return tags.filter((t) => {
-      const hay = [t.name, t.title, t.desc, t.cat, catName(t.cat)]
-        .concat(t.keys || []).join(' ').toLowerCase();
-      return hay.indexOf(kw) > -1;
+    const andHits = [];
+    const orHits = [];
+    tags.forEach((t) => {
+      const valsFlat = (t.vals || []).reduce((acc, row) => acc.concat(row), []);
+      const hay = [t.name, t.title, t.desc, t.cat, catName(t.cat), t.syntax || '']
+        .concat(t.keys || []).concat(valsFlat).join(' ').toLowerCase();
+      let cnt = 0;
+      uniq.forEach((w) => { if (hay.indexOf(w) > -1) cnt++; });
+      if (cnt === 0) return;
+      const n = t.name.toLowerCase();
+      let score = 3;
+      if (n === kw) score = 0;
+      else if (n.indexOf(kw) === 0) score = 1;
+      else if (n.indexOf(kw) > -1) score = 2;
+      if (cnt === uniq.length) andHits.push({ t: t, score: score });
+      orHits.push({ t: t, score: score, cnt: cnt });
     });
+    const list = andHits.length ? andHits : orHits;
+    list.sort((x, y) => ((y.cnt || uniq.length) - (x.cnt || uniq.length)) || (x.score - y.score));
+    return list.map((h) => h.t);
   }
 
   function highlight(text, kw) {
     const safe = escapeHtml(text);
-    if (!kw) return safe;
-    const re = new RegExp('(' + kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+    const words = kw.trim().split(/\s+/).filter(Boolean)
+      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!words.length) return safe;
+    const re = new RegExp('(' + words.join('|') + ')', 'ig');
     return safe.replace(re, '<mark>$1</mark>');
   }
 
@@ -249,7 +275,7 @@
       resultsBody.innerHTML = `
         <div class="results-empty">
           <strong>没有匹配「${escapeHtml(kw)}」的标签</strong>
-          换个关键词试试，比如「加粗」「列表」「图片」。
+          可更换关键词重新检索，如「加粗」「列表」「图片」。
         </div>`;
     } else {
       resultsBody.innerHTML = list.map((t) => `
