@@ -285,9 +285,6 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
   object-position: 78% 46%;
   opacity: 0.95;
-  transform: scale(1.02) translateZ(0);
-  will-change: transform;
-  animation: bgFloat 22s ease-in-out infinite alternate;
 }
 html[data-theme='dark'] .hero-bg img { opacity: 0.34; -webkit-filter: saturate(0.85); filter: saturate(0.85); }
 .hero-bg::after {
@@ -302,10 +299,7 @@ html[data-theme='dark'] .hero-bg img { opacity: 0.34; -webkit-filter: saturate(0
     linear-gradient(180deg, var(--veil-a) 0%, transparent 22%, transparent 66%, var(--bg) 99%);
 }
 
-@keyframes bgFloat {
-  from { transform: scale(1.02) translate3d(0, 0, 0); }
-  to   { transform: scale(1.06) translate3d(-10px, -8px, 0); }
-}
+
 
 .hero-inner { position: relative; z-index: 1; }
 

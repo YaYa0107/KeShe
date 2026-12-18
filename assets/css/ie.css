@@ -1,9 +1,7 @@
 /* ============================================================
    静态字面样式表（CSS 自定义属性 var() 不支持时的完整回退）
-   本文件由 main.css / pages.css 连同 :root 与暗色变量表静态展开
-   自动派生，请勿手工编辑；主样式变更后需重新生成本文件。
-   仅当 compat.js 探测到浏览器不支持 CSS 变量（IE9-11 等旧内核）
-   时才动态加载；现代浏览器不会请求本文件，渲染零影响。
+   由 main.css / pages.css 自动派生，请勿手工编辑。
+   仅当 compat.js 探测到浏览器不支持 CSS 变量时动态加载。
    ============================================================ */
 
 :root {
@@ -261,9 +259,6 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
   object-position: 78% 46%;
   opacity: 0.95;
-  transform: scale(1.02) translateZ(0);
-  will-change: transform;
-  animation: bgFloat 22s ease-in-out infinite alternate;
 }
 html[data-theme='dark'] .hero-bg img { opacity: 0.34; -webkit-filter: saturate(0.85); filter: saturate(0.85); }
 .hero-bg::after {
@@ -276,10 +271,6 @@ html[data-theme='dark'] .hero-bg img { opacity: 0.34; -webkit-filter: saturate(0
   background:
     linear-gradient(96deg, rgba(255, 255, 255, 0.97) 4%, rgba(255, 255, 255, 0.72) 41%, rgba(255, 255, 255, 0.35) 62%, transparent 82%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, transparent 22%, transparent 66%, #ffffff 99%);
-}
-@keyframes bgFloat {
-  from { transform: scale(1.02) translate3d(0, 0, 0); }
-  to { transform: scale(1.06) translate3d(-10px, -8px, 0); }
 }
 .hero-inner { position: relative; z-index: 1; }
 .badge {
@@ -1684,7 +1675,7 @@ html[data-theme='dark'] .hero-bg img { opacity: 0.34; -webkit-filter: saturate(0
   .m-vals li { grid-template-columns: 1fr; gap: 3px; grid-gap: 3px; }
 }
 
-/* ---------- 暗色主题整体覆盖（html[data-theme='dark']）---------- */
+/* ---------- 暗色主题整体覆盖 ---------- */
 html[data-theme='dark'] {
   --bg: #ffffff;
   --bg-soft: #fafafb;
@@ -1940,9 +1931,6 @@ html[data-theme='dark'] .hero-bg img {
   object-fit: cover;
   object-position: 78% 46%;
   opacity: 0.95;
-  transform: scale(1.02) translateZ(0);
-  will-change: transform;
-  animation: bgFloat 22s ease-in-out infinite alternate;
 }
 html[data-theme='dark'] .hero-bg img { opacity: 0.34; -webkit-filter: saturate(0.85); filter: saturate(0.85); }
 html[data-theme='dark'] .hero-bg::after {
@@ -1955,10 +1943,6 @@ html[data-theme='dark'] .hero-bg::after {
   background:
     linear-gradient(96deg, rgba(11, 11, 14, 0.97) 4%, rgba(11, 11, 14, 0.8) 41%, rgba(11, 11, 14, 0.5) 62%, transparent 82%),
     linear-gradient(180deg, rgba(11, 11, 14, 0.97) 0%, transparent 22%, transparent 66%, #0b0b0e 99%);
-}
-@keyframes bgFloat {
-  html[data-theme='dark'] from { transform: scale(1.02) translate3d(0, 0, 0); }
-  html[data-theme='dark'] to { transform: scale(1.06) translate3d(-10px, -8px, 0); }
 }
 html[data-theme='dark'] .hero-inner { position: relative; z-index: 1; }
 html[data-theme='dark'] .badge {
@@ -3363,7 +3347,6 @@ html[data-theme='dark'] .m-vals span {
   html[data-theme='dark'] .m-vals li { grid-template-columns: 1fr; gap: 3px; grid-gap: 3px; }
 }
 
-/* ---------- IE 旧内核补丁 ---------- */
 @media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
   .modal { -ms-flex-align: center; -ms-flex-pack: center; }
 }

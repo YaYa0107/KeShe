@@ -76,14 +76,3 @@ html.no-flexgap .fav-login-tip > * { margin: 0 10px 10px 0; }
   html.no-flexgap .sec-head > * + * { margin-left: 0; margin-top: 18px; }
   html.no-flexgap .lab-foot > * + * { margin-left: 0; margin-top: 14px; }
 }
-
-/* ---------- hero 背景动画：按内核能力停用 ----------
-   老 Blink/Safari/Gecko 内核对「父级 transform 动画 + 子级无限
-   transform 动画」组合合成不佳，会持续抽搐。此处用 @supports 由渲染
-   引擎自身判定：不支持 flex 容器 gap 的内核（即老内核）停用该装饰
-   动画、保留静态画面与遮罩；现代内核（支持 gap）动画原样保留。
-   判定下沉到 CSS，比 JS 探测更可靠。 ---------- */
-@supports not ((gap: 1px) and (display: flex)) {
-  .hero-bg { animation: none; }
-  .hero-bg img { animation: none; transform: scale(1.02); }
-}
