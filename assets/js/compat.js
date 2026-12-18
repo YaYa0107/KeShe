@@ -44,6 +44,22 @@
   }
   if (!flexGapWorks()) addClass('no-flexgap');
 
+  /* ---------- 1b. hero 背景动画合成能力探测 ----------
+     老内核对「父级 transform 动画 + 子级无限 transform 动画」的组合
+     合成处理不佳，会表现为背景图持续抽搐。以 will-change 可写且
+     合成层生效为判据，不满足时停用该装饰动画（保留静态画面）。 */
+  function heroFloatSafe() {
+    var img = doc.querySelector('.hero-bg img');
+    if (!img) return true;
+    var probe = doc.createElement('div');
+    var wc = false;
+    try { probe.style.willChange = 'transform'; wc = probe.style.willChange === 'transform'; } catch (e) { wc = false; }
+    var anim = false;
+    try { probe.style.animation = 'bgFloat 1s linear infinite'; anim = !!probe.style.animation; } catch (e) { anim = false; }
+    return wc && anim;
+  }
+  if (!heroFloatSafe()) addClass('no-hero-float');
+
   /* ---------- 2. CSS 自定义属性缺失时加载静态展开样式表 ----------
      仅旧内核（IE9-11）会命中；ie.css 由主样式静态展开生成。 */
   function cssVarsWork() {

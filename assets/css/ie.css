@@ -261,13 +261,15 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
   object-position: 78% 46%;
   opacity: 0.95;
-  transform: scale(1.02);
+  transform: scale(1.02) translateZ(0);
+  will-change: transform;
   animation: bgFloat 22s ease-in-out infinite alternate;
 }
 html[data-theme='dark'] .hero-bg img { opacity: 0.34; -webkit-filter: saturate(0.85); filter: saturate(0.85); }
 .hero-bg::after {
   content: '';
-  position: absolutetop: 0;
+  position: absolute;
+  top: 0;
   right: 0;
   bottom: 0;
   left: 0;
@@ -1938,13 +1940,15 @@ html[data-theme='dark'] .hero-bg img {
   object-fit: cover;
   object-position: 78% 46%;
   opacity: 0.95;
-  transform: scale(1.02);
+  transform: scale(1.02) translateZ(0);
+  will-change: transform;
   animation: bgFloat 22s ease-in-out infinite alternate;
 }
 html[data-theme='dark'] .hero-bg img { opacity: 0.34; -webkit-filter: saturate(0.85); filter: saturate(0.85); }
 html[data-theme='dark'] .hero-bg::after {
   content: '';
-  position: absolutetop: 0;
+  position: absolute;
+  top: 0;
   right: 0;
   bottom: 0;
   left: 0;
