@@ -133,7 +133,7 @@
 /* ---------- 课程讲解页 ---------- */
 .lesson {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 300px minmax(0, 1fr);
   gap: 26px;
   grid-gap: 26px;
   padding: 30px 0;
@@ -287,7 +287,7 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   grid-gap: 14px;
   margin-bottom: 34px;
@@ -310,7 +310,7 @@
 
 .admin-grid {
   display: grid;
-  grid-template-columns: 400px 1fr;
+  grid-template-columns: 400px minmax(0, 1fr);
   gap: 22px;
   grid-gap: 22px;
   align-items: start;
@@ -361,7 +361,7 @@
   min-height: 64px;
 }
 .field .f-help { font-size: 11.5px; color: var(--ink-3); margin-top: 5px; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+.field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px;
  grid-gap: 12px; }
 
 .admin-preview-box {
@@ -501,13 +501,13 @@
 
 /* ---------- 响应式补充 ---------- */
 @media (max-width: 1000px) {
-  .admin-grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .lesson { grid-template-columns: 1fr; gap: 18px; grid-gap: 18px; }
+  .admin-grid { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lesson { grid-template-columns: minmax(0, 1fr); gap: 18px; grid-gap: 18px; }
 }
 @media (max-width: 760px) {
   .page-hero { padding: 118px 0 36px; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .lab-full .lab-editor, .lab-full .lab-preview { min-height: 210px; }
   .admin-bar .ab-left span.ab-title { display: none; }
 }
@@ -652,5 +652,5 @@
   color: var(--ink-2);
 }
 @media (max-width: 640px) {
-  .m-vals li { grid-template-columns: 1fr; gap: 3px; grid-gap: 3px; }
+  .m-vals li { grid-template-columns: minmax(0, 1fr); gap: 3px; grid-gap: 3px; }
 }
