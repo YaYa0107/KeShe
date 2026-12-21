@@ -308,7 +308,7 @@ img { display: block; max-width: 100%; }
   position: absolute;
   top: 0; right: 0; bottom: 0; left: 0;
   z-index: 0; overflow: hidden;
-  background-image: url("../hero-bg.jpg?v=5");
+  background-image: url("../hero-bg.jpg?v=6");
   background-size: cover;
   background-position: 78% 46%;
   background-repeat: no-repeat;
@@ -907,6 +907,7 @@ html[data-theme='dark'] .hero-bg { opacity: 0.34; -webkit-filter: saturate(0.85)
   padding: 74px 0 82px;
   text-align: center;
   border-top: 1px solid var(--line);
+  overflow: hidden;
 }
 .cta::before {
   content: '';
@@ -1179,8 +1180,13 @@ html[data-theme='dark'] .hero-bg { opacity: 0.34; -webkit-filter: saturate(0.85)
 
 @media (max-width: 520px) {
   .fav-link { display: none; }
-  .nav-right .btn-primary { padding: 9px 14px; font-size: 12.5px; }
+  .nav-right .btn-primary { padding: 9px 12px; font-size: 12.5px; }
   .nav-inner, .wrap { padding: 0 18px; }
+  .nav-inner { gap: 10px; }
+  .nav-right { gap: 6px; }
+  .nav-right .icon-btn { width: 34px; height: 34px; }
+  .nav-right .user-chip { padding: 0 10px; font-size: 12px; }
+  .nav-right .user-chip .u-name { max-width: 60px; }
   .hero-bg { opacity: 0.85; }
   .cta h2 br { display: none; }
   .cta-actions .btn-primary, .cta-actions .btn-ghost { width: 100%; justify-content: center; }
