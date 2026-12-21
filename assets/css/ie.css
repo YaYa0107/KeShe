@@ -1,4 +1,4 @@
-/* 静态字面样式表（CSS 自定义属性回退），由 main.css/pages.css 派生 */
+/* 静态字面样式表（var() 回退），由 main.css/pages.css 派生 */
 
 :root {
   --bg: #ffffff;
@@ -277,7 +277,7 @@ img { display: block; max-width: 100%; }
   position: absolute;
   top: 0; right: 0; bottom: 0; left: 0;
   z-index: 0; overflow: hidden;
-  background-image: url("../hero-bg.jpg?v=6");
+  background-image: url("../hero-bg.jpg?v=7");
   background-size: cover;
   background-position: 78% 46%;
   background-repeat: no-repeat;
@@ -1713,7 +1713,7 @@ html[data-theme='dark'] .hero-bg { opacity: 0.34; -webkit-filter: saturate(0.85)
   .m-vals li { grid-template-columns: minmax(0, 1fr); gap: 3px; grid-gap: 3px; }
 }
 
-/* 暗色主题覆盖 */
+/* 暗色主题 */
 html[data-theme='dark'] {
   --bg: #ffffff;
   --bg-soft: #fafafb;
@@ -1991,7 +1991,7 @@ html[data-theme='dark'] .hero-bg {
   position: absolute;
   top: 0; right: 0; bottom: 0; left: 0;
   z-index: 0; overflow: hidden;
-  background-image: url("../hero-bg.jpg?v=6");
+  background-image: url("../hero-bg.jpg?v=7");
   background-size: cover;
   background-position: 78% 46%;
   background-repeat: no-repeat;
