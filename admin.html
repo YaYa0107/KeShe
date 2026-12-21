@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>管理员后台 · 标签簿</title>
+<link rel="icon" href="assets/favicon.ico?v=5">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=5" />
+<meta name="description" content="管理员在这里添加、编辑、删除可查询的标签内容，用户端会实时同步。">
+<link rel="stylesheet" href="assets/css/main.css?v=5">
+<link rel="stylesheet" href="assets/css/pages.css?v=5">
+<link rel="stylesheet" href="assets/css/compat.css?v=5">
+</head>
+<body>
+
+<!-- ========== 管理员顶栏（登录后显示） ========== -->
+<div class="admin-bar" id="adminBar" hidden>
+  <div class="wrap">
+    <div class="ab-left">
+      <span class="ab-badge">ADMIN</span>
+      <span class="ab-title">标签簿 · 管理员后台</span>
+    </div>
+    <div class="ab-right">
+      <a class="ab-link" href="index.html" target="_blank">查看用户端</a>
+      <button class="ab-link" id="logoutBtn" type="button">退出登录</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 登录门 ========== -->
+<div class="admin-gate" id="adminGate">
+  <div class="gate-card">
+    <div class="gate-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15" r="1.4"></circle></svg>
+    </div>
+    <h1>管理员登录</h1>
+    <p class="gate-tip">内容管理端：添加的标签将同步至用户端的搜索、分类与标签卡片。<br>演示口令：<strong>admin123</strong></p>
+    <form id="gateForm">
+      <div class="field">
+        <input type="password" id="gatePwd" placeholder="请输入管理员口令" autocomplete="off">
+      </div>
+      <button class="btn-primary" type="submit" style="width:100%;justify-content:center">进入后台</button>
+      <p class="gate-err" id="gateErr">口令错误（演示口令：admin123）</p>
+    </form>
+    <p style="margin-top:16px;font-size:12px"><a href="index.html" style="color:#8b8b95;color:var(--ink-3)">← 返回用户端首页</a></p>
+  </div>
+</div>
+
+<!-- ========== 管理主界面 ========== -->
+<div id="adminUI" hidden>
+  <main class="admin-main">
+    <div class="wrap">
+
+      <!-- 统计 -->
+      <div class="stats reveal">
+        <div class="stat"><div class="s-label">可查询标签总数</div><div class="s-num" id="statTags">0<small>个</small></div></div>
+        <div class="stat"><div class="s-label">内置标签</div><div class="s-num" id="statBuilt">0<small>个</small></div></div>
+        <div class="stat"><div class="s-label">管理员添加</div><div class="s-num" id="statCustom">0<small>个</small></div></div>
+        <div class="stat"><div class="s-label">分类数</div><div class="s-num" id="statCats">0<small>个</small></div></div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- 左：编辑表单 -->
+        <div>
+          <div class="panel reveal">
+            <div class="panel-head">
+              <h3 id="formTitle">添加新标签</h3>
+              <span class="ph-note">保存后用户端立即可查</span>
+            </div>
+            <div class="panel-body">
+              <form id="tagForm">
+                <div class="field-row">
+                  <div class="field">
+                    <label>标签名 <em>*</em></label>
+                    <input type="text" id="fName" placeholder="如：mark" spellcheck="false">
+                    <p class="f-help">仅填写标签名，不含尖括号</p>
+                  </div>
+                  <div class="field">
+                    <label>所属分类 <em>*</em></label>
+                    <select id="fCat"></select>
+                    <input type="text" id="fNewCat" placeholder="输入新分类名称" hidden>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>名称 / 一句话标题 <em>*</em></label>
+                  <input type="text" id="fTitle" placeholder="如：高亮标记">
+                </div>
+                <div class="field">
+                  <label>作用说明 <em>*</em></label>
+                  <textarea id="fDesc" rows="2" placeholder="填写该标签的作用说明（显示于用户端）"></textarea>
+                </div>
+                <div class="field">
+                  <label>功能关键词（搜"效果"用）</label>
+                  <input type="text" id="fKeys" placeholder="用逗号分开，如：高亮, 标记, 荧光笔">
+                  <p class="f-help">用户检索这些关键词时，可命中该标签</p>
+                </div>
+                <div class="field">
+                  <label>基础语法 <em>*</em></label>
+                  <textarea id="fSyntax" rows="3" placeholder="&lt;mark&gt;内容&lt;/mark&gt;"></textarea>
+                </div>
+                <div class="field">
+                  <label>示例代码（预览用）</label>
+                  <textarea id="fDemo" rows="3" placeholder="留空则直接预览基础语法"></textarea>
+                </div>
+                <div class="field">
+                  <label>完整实例（选填）</label>
+                  <textarea id="fExample" rows="5" placeholder="完整示例代码，保存后在用户端弹层显示代码与渲染效果"></textarea>
+                  <p class="f-help">选填。留空时用户端弹层只显示基础语法</p>
+                </div>
+                <div class="admin-preview-box">
+                  <div class="ap-bar">实时预览</div>
+                  <iframe id="fPreview" title="示例预览" sandbox="allow-same-origin"></iframe>
+                </div>
+                <div class="form-actions">
+                  <button class="btn-primary" type="submit" id="saveBtn">保存标签</button>
+                  <button class="btn-ghost" type="button" id="resetBtn" hidden>取消编辑</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- 自定义分类管理 -->
+          <div class="panel reveal" style="margin-top:16px">
+            <div class="panel-head">
+              <h3>自定义分类</h3>
+              <span class="ph-note">内置 8 个分类不可删除</span>
+            </div>
+            <div class="panel-body">
+              <div class="custom-cat-list" id="customCatList"></div>
+              <p class="f-help" id="noCustomCat" style="margin-top:10px">还没有自定义分类。在上方表单的"所属分类"里选「+ 新建分类」即可创建。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：标签表格 -->
+        <div>
+          <div class="panel reveal">
+            <div class="panel-head">
+              <h3>全部标签</h3>
+              <input type="text" class="admin-search" id="tableSearch" placeholder="搜索标签名 / 分类 / 关键词…">
+            </div>
+            <div class="table-scroll">
+              <table class="tag-table">
+                <thead>
+                  <tr><th>标签</th><th>分类</th><th>标题</th><th>来源</th><th>操作</th></tr>
+                </thead>
+                <tbody id="tagTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 数据管理 -->
+          <div class="danger-zone reveal">
+            <div class="dz-text">
+              <strong>数据管理</strong>：自定义内容保存于本机浏览器的 localStorage 中。更换设备或清除浏览器缓存会导致数据丢失，请及时导出备份。
+            </div>
+            <div class="dz-actions">
+              <button class="btn-ghost" id="exportBtn" type="button">导出 JSON</button>
+              <button class="btn-ghost" id="importBtn" type="button">导入 JSON</button>
+              <button class="btn-danger" id="clearBtn" type="button">清空自定义数据</button>
+              <input type="file" id="importFile" accept=".json,application/json" class="hidden-file">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ========== Toast ========== -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+  <span id="toastText">已复制</span>
+</div>
+
+<script src="assets/js/compat.js?v=5"></script>
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/app.js?v=5"></script>
+    <script src="assets/js/account.js?v=5"></script>
+<script src="assets/js/admin.js?v=5"></script>
+</body>
+</html>
