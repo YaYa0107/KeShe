@@ -385,6 +385,31 @@
     const onScroll = () => nav.classList.toggle('is-stuck', window.scrollY > 12);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+    initMobileNav();
+  }
+
+  /* ---------- 移动端导航菜单（≤1000px 显示汉堡按钮）---------- */
+  function initMobileNav() {
+    const burger = document.getElementById('navBurger');
+    const menu = document.getElementById('navMobile');
+    if (!burger || !menu) return;
+    const setOpen = (open) => {
+      menu.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    burger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!menu.classList.contains('is-open'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && !burger.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    const mobileTheme = document.getElementById('navMobileTheme');
+    if (mobileTheme) mobileTheme.addEventListener('click', () => {
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.click();
+    });
   }
 
   /* ---------- 入场动画 ---------- */

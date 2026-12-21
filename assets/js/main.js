@@ -390,6 +390,7 @@
   });
   renderLab();
 
+
   /* ---------- 初始化 ---------- */
   APP.initBoot();
   renderCats();

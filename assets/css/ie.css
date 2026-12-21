@@ -654,12 +654,14 @@ html[data-theme='dark'] .hero-bg { opacity: 0.34; -webkit-filter: saturate(0.85)
   25% { box-shadow: 0 0 0 4px #fdeee7; border-color: #e87a4e; }
 }
 .tag-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.tag-top > div { min-width: 0; flex: 1; }
 .tag-name {
   font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Courier New', monospace;
   font-size: 13.5px;
   font-weight: 600;
   color: #121216;
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
 .tag-name .angle { color: #e87a4e; }
 .tag-title { font-size: 11.5px; color: #8b8b95; margin-top: 2px; }
@@ -1045,6 +1047,8 @@ html[data-theme='dark'] .hero-bg { opacity: 0.34; -webkit-filter: saturate(0.85)
   .modal-split { grid-template-columns: minmax(0, 1fr); }
   .modal-card { padding: 20px; }
   .copy-btn { opacity: 1; }
+  .code-box pre { max-height: none; overflow: visible; }
+  .code-box { overflow-x: auto; }
 }
 @media (max-width: 520px) {
   .fav-link { display: none; }
@@ -2322,12 +2326,14 @@ html[data-theme='dark'] .pager svg { width: 13px; height: 13px; }
   html[data-theme='dark'] 25% { box-shadow: 0 0 0 4px #2a1c15; border-color: #f0916a; }
 }
 html[data-theme='dark'] .tag-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+html[data-theme='dark'] .tag-top > div { min-width: 0; flex: 1; }
 html[data-theme='dark'] .tag-name {
   font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Courier New', monospace;
   font-size: 13.5px;
   font-weight: 600;
   color: #f3f3f6;
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
 html[data-theme='dark'] .tag-name .angle { color: #f0916a; }
 html[data-theme='dark'] .tag-title { font-size: 11.5px; color: #73737e; margin-top: 2px; }
@@ -2713,6 +2719,8 @@ html[data-theme='dark'] .hero-inner > .search-area { animation: rise 0.8s cubic-
   html[data-theme='dark'] .modal-split { grid-template-columns: minmax(0, 1fr); }
   html[data-theme='dark'] .modal-card { padding: 20px; }
   html[data-theme='dark'] .copy-btn { opacity: 1; }
+  html[data-theme='dark'] .code-box pre { max-height: none; overflow: visible; }
+  html[data-theme='dark'] .code-box { overflow-x: auto; }
 }
 @media (max-width: 520px) {
   html[data-theme='dark'] .fav-link { display: none; }

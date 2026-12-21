@@ -35,6 +35,11 @@
         </nav>
 
         <div class="nav-right">
+          <button class="icon-btn nav-burger" id="navBurger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navMobile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          </button>
           <button class="icon-btn" id="themeBtn" aria-label="切换深色 / 浅色模式" title="切换主题">
             <svg
               id="themeIcon"
@@ -83,7 +88,15 @@
           </button>
         </div>
       </div>
-    </header>
+          <nav class="nav-mobile" id="navMobile" aria-label="移动端导航">
+        <a href="index.html">首页</a>
+        <a href="lab.html">实验室</a>
+        <a href="favorites.html">收藏夹</a>
+        <a href="learn.html">课程讲解</a>
+        <a href="admin.html">管理后台</a>
+        <button class="nav-mobile-theme" id="navMobileTheme" type="button">切换深色 / 浅色模式</button>
+      </nav>
+</header>
 
     <main>
       <!-- ========== 首屏：视觉焦点 = 搜索框 ========== -->
