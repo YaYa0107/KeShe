@@ -1095,6 +1095,8 @@ html[data-theme='dark'] .hero-bg { opacity: 0.34; -webkit-filter: saturate(0.85)
   .cta h2 br { display: none; }
   .cta-actions .btn-primary, .cta-actions .btn-ghost { width: 100%; justify-content: center; }
   .sec-head .link-more { font-size: 12.5px; }
+  .search-box input { font-size: 13px; }
+  .search-box input::placeholder { font-size: 12px; }
 }
 
 [hidden] { display: none !important; }
@@ -2807,6 +2809,8 @@ html[data-theme='dark'] .hero-inner > .search-area { animation: rise 0.8s cubic-
   html[data-theme='dark'] .cta h2 br { display: none; }
   html[data-theme='dark'] .cta-actions .btn-primary, html[data-theme='dark'] .cta-actions .btn-ghost { width: 100%; justify-content: center; }
   html[data-theme='dark'] .sec-head .link-more { font-size: 12.5px; }
+  html[data-theme='dark'] .search-box input { font-size: 13px; }
+  html[data-theme='dark'] .search-box input::placeholder { font-size: 12px; }
 }
 
 html[data-theme='dark'] [hidden] { display: none !important; }

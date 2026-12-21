@@ -1191,4 +1191,6 @@ html[data-theme='dark'] .hero-bg { opacity: 0.34; -webkit-filter: saturate(0.85)
   .cta h2 br { display: none; }
   .cta-actions .btn-primary, .cta-actions .btn-ghost { width: 100%; justify-content: center; }
   .sec-head .link-more { font-size: 12.5px; }
+  .search-box input { font-size: 13px; }
+  .search-box input::placeholder { font-size: 12px; }
 }
